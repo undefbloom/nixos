@@ -28,7 +28,7 @@
 
     # Setup NFS
     services.nfs.server.exports = ''
-      /tank  100.92.252.12(rw,sync,no_subtree_check,crossmnt)
+      /tank  192.168.178.42(rw,sync,no_subtree_check,crossmnt)
     '';
   };
 }
