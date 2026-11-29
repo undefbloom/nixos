@@ -54,7 +54,7 @@
   };
 
   fileSystems."/mnt/soil" = {
-    device = "192.168.178.23:/tank";
+    device = "192.168.178.47:/tank";
     fsType = "nfs4";
   };
 
