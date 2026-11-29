@@ -1,4 +1,4 @@
-{ ... }: {
+{ lib, ... }: {
   flake.nixosModules.soilConfiguration = { pkgs, config, ... }: {
     imports = [ ./_hardware-configuration.nix ];
 
@@ -15,7 +15,15 @@
       "mmc_block"
     ];
 
+    # Pin to LTS kernel
+    boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
+
     # Setup SOPS to point to the actual file
     sops.defaultSopsFile = ../../../secrets/soil.yaml;
+
+    # Seteup ZFS
+    networking.hostId = "d67abea8";
+    my.zfs.ssd = true;
+    boot.zfs.extraPools = [ ];
   };
 }
