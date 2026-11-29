@@ -24,6 +24,6 @@
     # Seteup ZFS
     networking.hostId = "d67abea8";
     my.zfs.ssd = true;
-    boot.zfs.extraPools = [ ];
+    boot.zfs.extraPools = [ "tank" ];
   };
 }
