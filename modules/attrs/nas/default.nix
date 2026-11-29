@@ -3,6 +3,7 @@
     core
     bootloader-extlinux
     zfs
+    nfs-server
     cli
     tailscale
   ];
