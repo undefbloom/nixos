@@ -6,10 +6,10 @@ keys:
 creation_rules:
   - path_regex: secrets/git.yaml
     key_groups:
-      - age: [ *admin, *greenhouse, *arbor ]
+      - age: [ *admin, *soil, *greenhouse, *arbor ]
   - path_regex: secrets/user.yaml
     key_groups:
-      - age: [ *admin, *greenhouse, *arbor ]
+      - age: [ *admin, *soil, *greenhouse, *arbor ]
   - path_regex: secrets/soil.yaml$
     key_groups:
       - age: [ *admin, *soil ]
