@@ -1,5 +1,6 @@
 keys:
   - &admin age14qj6kmgmt7x2fjr953azpnrksanl8pezjs8gf8e0frw8tu7lj4vq4v72mq
+  - &soil age14d8g8c9p8x7y3gzprwwdunaqyqc0l6sz9w8jlqhjfa7elqad5q9s8m3268
   - &greenhouse age168jwhnklszagjnfzzw2ufza2ycw8se9sl9e3907mrkkcv9ewmsusktdrcu
   - &arbor age1eatysa7yg88ul6es3c779krr50lzwwlgys7y9pwx68pketqw3afsz8z6js 
 creation_rules:
@@ -9,6 +10,9 @@ creation_rules:
   - path_regex: secrets/user.yaml
     key_groups:
       - age: [ *admin, *greenhouse, *arbor ]
+  - path_regex: secrets/soil.yaml$
+    key_groups:
+      - age: [ *admin, *soil ]
   - path_regex: secrets/greenhouse.yaml$
     key_groups:
       - age: [ *admin, *greenhouse ]
