@@ -53,8 +53,13 @@
     ];
   };
 
-  fileSystems."/mnt/soil" = {
-    device = "soil:/tank";
+  fileSystems."/mnt/soil/media" = {
+    device = "soil:/tank/media";
+    fsType = "nfs4";
+  };
+
+  fileSystems."/mnt/soil/immich" = {
+    device = "soil:/tank/immich";
     fsType = "nfs4";
   };
 
