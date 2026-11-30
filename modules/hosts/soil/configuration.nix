@@ -28,8 +28,8 @@
 
     # Setup NFS
     services.nfs.server.exports = ''
-      /tank/media	192.168.178.42(rw,sync,no_subtree_check)
-      /tank/immich	192.168.178.42(rw,sync,no_subtree_check)
+      /tank/media	192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
+      /tank/immich	192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
     '';
 
     systemd.services.nfs-server = {
