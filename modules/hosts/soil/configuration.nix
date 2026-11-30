@@ -28,7 +28,13 @@
 
     # Setup NFS
     services.nfs.server.exports = ''
-      /tank  192.168.178.42(rw,sync,no_subtree_check,crossmnt)
+      /tank/media	192.168.178.42(rw,sync,no_subtree_check,crossmnt)
+      /tank/immich	192.168.178.42(rw,sync,no_subtree_check,crossmnt)
     '';
+
+    systemd.services.nfs-server = {
+      after = [ "zfs-mount.service" ];
+      requires = [ "zfs-mount.service" ];
+    };
   };
 }
