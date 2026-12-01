@@ -3,13 +3,14 @@ keys:
   - &soil age14d8g8c9p8x7y3gzprwwdunaqyqc0l6sz9w8jlqhjfa7elqad5q9s8m3268
   - &greenhouse age168jwhnklszagjnfzzw2ufza2ycw8se9sl9e3907mrkkcv9ewmsusktdrcu
   - &arbor age1eatysa7yg88ul6es3c779krr50lzwwlgys7y9pwx68pketqw3afsz8z6js 
+  - &moonflower age15lcd605jjqhhykzjec88tlvl7kxdqvef0vcx7c2w97xke9yypgpqfk993e
 creation_rules:
   - path_regex: secrets/git.yaml
     key_groups:
-      - age: [ *admin, *soil, *greenhouse, *arbor ]
+      - age: [ *admin, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets/user.yaml
     key_groups:
-      - age: [ *admin, *soil, *greenhouse, *arbor ]
+      - age: [ *admin, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets/soil.yaml$
     key_groups:
       - age: [ *admin, *soil ]
@@ -19,3 +20,6 @@ creation_rules:
   - path_regex: secrets/arbor.yaml$
     key_groups:
       - age: [ *admin, *arbor ]
+  - path_regex: secrets/moonflower.yaml$
+    key_groups:
+      - age: [ *admin, *moonflower ]
