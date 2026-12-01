@@ -1,10 +1,7 @@
 { ... }: {
   flake.nixosModules.immich = { config, ... }: {
     users = {
-      groups = {
-        immich = { };
-        photos.gid = 5002; # Custom group used for file permissions
-      };
+      groups.immich = { };
       users = {
         immich = {
           isSystemUser = true;

@@ -22,6 +22,12 @@
 
         users = {
           mutableUsers = false;
+
+          groups = {
+            media.gid = 5001;
+            photos.gid = 5002;
+          };
+
           users = {
             ${config.my.user.name} = {
               isNormalUser = true;

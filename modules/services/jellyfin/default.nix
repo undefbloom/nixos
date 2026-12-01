@@ -4,10 +4,7 @@
     { config, ... }:
     {
       users = {
-        groups = {
-          jellyfin = { };
-          media.gid = 5001; # Custom group used for file permissions
-        };
+        groups.jellyfin = { };
         users = {
           jellyfin = {
             isSystemUser = true;

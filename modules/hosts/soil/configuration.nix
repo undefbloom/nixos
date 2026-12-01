@@ -52,5 +52,11 @@
       after = [ "zfs-mount.service" ];
       requires = [ "zfs-mount.service" ];
     };
+
+    # Assign groups for samba to work
+    users.users.${config.my.user.name}.extraGroups = [
+      "media"
+      "photos"
+    ];
   };
 }
