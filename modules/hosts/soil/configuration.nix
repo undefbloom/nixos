@@ -36,5 +36,21 @@
       after = [ "zfs-mount.service" ];
       requires = [ "zfs-mount.service" ];
     };
+
+    # Setup samba
+    services.samba.settings.media = {
+      path = "/tank/media";
+      "valid users" = config.my.user.name;
+      "force user" = config.my.user.name;
+      "force group" = "media";
+      "read only" = "no";
+      "create mask" = "0664";
+      "directory mask" = "2775";
+    };
+
+    systemd.services.samba-smbd = {
+      after = [ "zfs-mount.service" ];
+      requires = [ "zfs-mount.service" ];
+    };
   };
 }

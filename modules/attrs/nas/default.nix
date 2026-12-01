@@ -4,6 +4,7 @@
     bootloader-extlinux
     zfs
     nfs-server
+    smb-server
     cli
     tailscale
   ];
