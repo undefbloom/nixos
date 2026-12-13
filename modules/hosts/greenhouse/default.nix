@@ -11,6 +11,7 @@
       minecraft-server
       immich
       searxng
+      llama-cpp
     ];
   };
 }
