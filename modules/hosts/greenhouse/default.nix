@@ -12,6 +12,7 @@
       immich
       searxng
       llama-cpp
+      open-webui
     ];
   };
 }
