@@ -1,5 +1,5 @@
-{ pkgs, ... }: {
-  flake.nixosModules.llama-cpp = { ... }: {
+{ ... }: {
+  flake.nixosModules.llama-cpp = { pkgs, ... }: {
     services.llama-cpp = {
       enable = true;
       package = pkgs.llama-cpp-vulkan;
