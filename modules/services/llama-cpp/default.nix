@@ -6,9 +6,7 @@
       settings.port = 8083;
       settings.models-preset = (pkgs.formats.ini { }).generate "models-preset.ini" {
         "Qwen4-35B-A3B" = {
-          hf-repo = "unsloth/Qwen4-35B-A3B-GGUF";
-          hf-file = "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf";
-
+          hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M";
           alias = "unsloth/Qwen4-35B-A3B-GGUF";
 
           # Optimization parameters
