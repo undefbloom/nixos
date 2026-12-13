@@ -10,6 +10,7 @@
       forgejo
       minecraft-server
       immich
+      searxng
     ];
   };
 }
