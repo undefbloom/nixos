@@ -5,7 +5,7 @@
       package = pkgs.ollama;
       environmentVariables = {
         OLLAMA_CONTEXT_LENGTH = "8192";
-        OLLAMA_MAX_LOADED_MODELS = "1";
+        OLLAMA_MAX_LOADED_MODELS = "2";
       };
     };
 
