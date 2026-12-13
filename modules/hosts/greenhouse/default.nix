@@ -11,7 +11,7 @@
       minecraft-server
       immich
       searxng
-      llama-cpp
+      ollama
       open-webui
     ];
   };
