@@ -2,9 +2,8 @@
   flake.nixosModules.ollama = { pkgs, ... }: {
     services.ollama = {
       enable = true;
-      package = pkgs.ollama-vulkan;
+      package = pkgs.ollama;
       environmentVariables = {
-        OLLAMA_IGPU_ENABLE = "1";
         OLLAMA_CONTEXT_LENGTH = "16384";
         OLLAMA_FLASH_ATTENTION = "1";
         OLLAMA_KV_CACHE_TYPE = "q8_0";
