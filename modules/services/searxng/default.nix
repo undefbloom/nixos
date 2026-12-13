@@ -10,6 +10,11 @@
       enable = true;
       redisCreateLocally = true;
       environmentFile = config.sops.templates."searx.env".path;
+      settings.server = {
+        bind_address = "0.0.0.0";
+        port = 8888;
+        secret_key = "@SEARX_SECRET_KEY@";
+      };
     };
 
     my.proxy.spider.port = 8888;
