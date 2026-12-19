@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.nixosModules.nas.imports = with self.nixosModules; [
+  flake.nixosModules.system-nas.imports = with self.nixosModules; [
     core
     bootloader-extlinux
     zfs

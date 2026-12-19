@@ -2,7 +2,7 @@
   flake.nixosConfigurations.arbor = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       arborConfiguration
-      server
+      system-server
       caddy-portal
       portal-forward
     ];

@@ -3,8 +3,8 @@
   inputs,
   ...
 }:
-{
-  flake.nixosModules.git =
+let
+  common =
     {
       config,
       pkgs,
@@ -61,4 +61,8 @@
         };
       };
     };
+in
+{
+  flake.nixosModules.git = common;
+  flake.darwinModules.git = common;
 }

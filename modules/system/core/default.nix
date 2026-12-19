@@ -1,19 +1,24 @@
 { self, ... }: {
-  flake.nixosModules.core =
-    { ... }:
-    let
-      modules = with self.nixosModules; [
-        user
-        locale
-        nix
-        ssh
-        firewall
-        sops
-      ];
-    in
-    {
-      imports = modules;
+  flake.nixosModules.core = { ... }: {
+    imports = with self.nixosModules; [
+      user
+      locale
+      nix
+      ssh
+      firewall
+      sops
+    ];
 
-      system.stateVersion = "26.05";
-    };
+    system.stateVersion = "26.05";
+  };
+
+  flake.darwinModules.core = { ... }: {
+    imports = with self.darwinModules; [
+      nix
+      sops
+    ];
+
+    system.configurationRevision = self.rev or self.dirtyRev or null;
+    system.stateVersion = 6;
+  };
 }

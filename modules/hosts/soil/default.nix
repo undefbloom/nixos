@@ -2,7 +2,7 @@
   flake.nixosConfigurations.soil = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       soilConfiguration
-      nas
+      system-nas
     ];
   };
 }

@@ -2,7 +2,7 @@
   flake.nixosConfigurations.greenhouse = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       greenhouseConfiguration
-      server
+      system-server
       intel-gpu
       caddy-internal
       jellyfin
