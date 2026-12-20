@@ -1,54 +1,64 @@
-{ moduleWithSystem, lib, ... }: {
-  flake.nixosModules.user = moduleWithSystem (
+{ moduleWithSystem, lib, ... }:
+let
+  common = moduleWithSystem (
     { self', ... }: { config, ... }: {
-      options.my = {
-        user = {
-          name = lib.mkOption {
-            type = lib.types.str;
-            default = "lea";
-          };
-          description = lib.mkOption {
-            type = lib.types.str;
-            default = "Lea Anhalt";
-          };
-        };
+      options.my.user.name = lib.mkOption {
+        type = lib.types.str;
+        default = "lea";
       };
 
-      config = {
-        sops.secrets.user-password = {
-          sopsFile = ../../../secrets/user.yaml;
-          neededForUsers = true;
-        };
-
-        users = {
-          mutableUsers = false;
-
-          groups = {
-            media.gid = 5001;
-            photos.gid = 5002;
-          };
-
-          users = {
-            ${config.my.user.name} = {
-              isNormalUser = true;
-              hashedPasswordFile = config.sops.secrets.user-password.path;
-              shell = self'.packages.zsh;
-              description = config.my.user.description;
-              extraGroups = [
-                "root"
-                "wheel"
-              ];
-              openssh.authorizedKeys.keys = [
-                # MacBook
-                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgs7XcyM955HeXFHc87jCGzhZbuxsZpxg0QsIWDaoqm orchid"
-
-                # Termius (iOS)
-                "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBrm11sS8KEXo3QY6LsmGKjMyIETDeKFcECbmkpiRh3tvWoio0Gf55kDX0yenYtAYg1+0bbHeaJZQ4LtndabvCU="
-              ];
-            };
-          };
-        };
+      config.users.users.${config.my.user.name} = {
+        shell = self'.packages.zsh;
       };
     }
   );
+in
+{
+  flake.nixosModules.user = { config, ... }: {
+    imports = [ common ];
+
+    options.my.user.description = lib.mkOption {
+      type = lib.types.str;
+      default = "Lea Anhalt";
+    };
+
+    config = {
+      sops.secrets.user-password = {
+        sopsFile = ../../../secrets/user.yaml;
+        neededForUsers = true;
+      };
+
+      users = {
+        mutableUsers = false;
+
+        groups = {
+          media.gid = 5001;
+          photos.gid = 5002;
+        };
+
+        users.${config.my.user.name} = {
+          isNormalUser = true;
+          hashedPasswordFile = config.sops.secrets.user-password.path;
+          description = config.my.user.description;
+          extraGroups = [
+            "root"
+            "wheel"
+          ];
+          openssh.authorizedKeys.keys = [
+            # MacBook
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgs7XcyM955HeXFHc87jCGzhZbuxsZpxg0QsIWDaoqm orchid"
+
+            # Termius (iOS)
+            "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBrm11sS8KEXo3QY6LsmGKjMyIETDeKFcECbmkpiRh3tvWoio0Gf55kDX0yenYtAYg1+0bbHeaJZQ4LtndabvCU="
+          ];
+        };
+      };
+    };
+  };
+
+  flake.darwinModules.user = { config, ... }: {
+    imports = [ common ];
+    system.primaryUser = config.my.user.name;
+    users.users.${config.my.user.name}.home = "/Users/${config.my.user.name}";
+  };
 }

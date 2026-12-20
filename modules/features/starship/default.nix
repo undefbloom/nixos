@@ -1,4 +1,11 @@
 { moduleWithSystem, inputs, ... }: {
+  perSystem = { pkgs, ... }: {
+    packages.starship = inputs.wrappers.wrappers.starship.wrap {
+      inherit pkgs;
+      preset = [ "pastel-powerline" ];
+    };
+  };
+
   flake.nixosModules.starship = moduleWithSystem (
     { self', ... }: {
       programs.starship = {
@@ -8,10 +15,9 @@
     }
   );
 
-  perSystem = { pkgs, ... }: {
-    packages.starship = inputs.wrappers.wrappers.starship.wrap {
-      inherit pkgs;
-      preset = [ "pastel-powerline" ];
-    };
-  };
+  flake.darwinModules.starship = moduleWithSystem (
+    { self', ... }: {
+      environment.systemPackages = [ self'.packages.starship ];
+    }
+  );
 }

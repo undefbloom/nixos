@@ -1,4 +1,9 @@
-{ moduleWithSystem, ... }: {
+{ moduleWithSystem, ... }:
+{
+  perSystem = { inputs', ... }: {
+    packages.nvim = inputs'.nvim.packages.default;
+  };
+
   flake.nixosModules.nvim = moduleWithSystem (
     { self', ... }: {
       programs.neovim = {
@@ -7,7 +12,10 @@
       };
     }
   );
-  perSystem = { inputs', ... }: {
-    packages.nvim = inputs'.nvim.packages.default;
-  };
+
+  flake.darwinModules.nvim = moduleWithSystem (
+    { self', ... }: {
+      environment.systemPackages = [ self'.packages.nvim ];
+    }
+  );
 }

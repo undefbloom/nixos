@@ -3,6 +3,8 @@
     modules = with self.darwinModules; [
       orchidConfiguration
       core
+      cli
+      dev
     ];
   };
 }

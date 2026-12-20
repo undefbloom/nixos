@@ -1,5 +1,6 @@
-{ moduleWithSystem, inputs, ... }: {
-  flake.nixosModules.hyfetch = moduleWithSystem (
+{ moduleWithSystem, inputs, ... }:
+let
+  common = moduleWithSystem (
     { pkgs, self', ... }: {
       environment.systemPackages = [
         pkgs.fastfetch
@@ -7,7 +8,8 @@
       ];
     }
   );
-
+in
+{
   perSystem = { pkgs, ... }: {
     packages.hyfetch = inputs.wrappers.wrappers.hyfetch.wrap {
       inherit pkgs;
@@ -35,4 +37,7 @@
       };
     };
   };
+
+  flake.nixosModules.hyfetch = common;
+  flake.darwinModules.hyfetch = common;
 }

@@ -14,6 +14,7 @@
 
   flake.darwinModules.core = { ... }: {
     imports = with self.darwinModules; [
+      user
       nix
       sops
     ];

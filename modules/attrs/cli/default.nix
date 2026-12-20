@@ -6,4 +6,12 @@
     hyfetch
     starship
   ];
+
+  flake.darwinModules.cli.imports = with self.darwinModules; [
+    zsh
+    nvim
+    git
+    hyfetch
+    starship
+  ];
 }

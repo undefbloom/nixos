@@ -12,32 +12,15 @@ let
       ...
     }:
     {
-      programs.git = {
-        enable = true;
-        package = self.packages.${pkgs.stdenv.hostPlatform.system}.git;
-      };
-      programs.gnupg.agent = {
-        enable = true;
-        pinentryPackage = pkgs.pinentry-all;
-      };
+      programs.gnupg.agent.enable = true;
 
       sops.secrets.gpg-signing-key = {
         sopsFile = ../../../secrets/git.yaml;
         owner = config.my.user.name;
       };
-
-      systemd.user.services.gpg-import-signing-key = {
-        description = "Import git signing key";
-        wantedBy = [ "default.target" ];
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-        };
-        script = ''
-          ${pkgs.gnupg}/bin/gpg --batch --quiet --import ${config.sops.secrets.gpg-signing-key.path}
-        '';
-      };
     };
+in
+{
   perSystem =
     {
       pkgs,
@@ -57,12 +40,69 @@ let
           commit.gpgsign = true;
           tag.gpgsign = true;
           gpg.program = "${pkgs.gnupg}/bin/gpg";
-          credential.helper = "store";
+          credential.helper = if pkgs.stdenv.isDarwin then "osxkeychain" else "store";
         };
       };
     };
-in
-{
-  flake.nixosModules.git = common;
-  flake.darwinModules.git = common;
+
+  flake.nixosModules.git = { config, pkgs, ... }: {
+    imports = [ common ];
+
+    programs.git = {
+      enable = true;
+      package = self.packages.${pkgs.stdenv.hostPlatform.system}.git;
+    };
+
+    programs.gnupg.agent.pinentryPackage = pkgs.pinentry-all;
+
+    systemd.user.services.gpg-import-signing-key = {
+      description = "Import git signing key";
+      wantedBy = [ "default.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+      };
+      script = ''
+        ${pkgs.gnupg}/bin/gpg --batch --quiet --import ${config.sops.secrets.gpg-signing-key.path}
+      '';
+    };
+  };
+
+  flake.darwinModules.git =
+    { config, pkgs, ... }:
+    let
+      user = config.my.user.name;
+      conf = pkgs.writeText "gpg-agent.conf" ''
+        pinentry-program ${pkgs.pinentry_mac}/bin/pinentry-mac
+      '';
+    in
+    {
+      imports = [ common ];
+      environment.systemPackages = with pkgs; [
+        self.packages.${pkgs.stdenv.hostPlatform.system}.git
+        pinentry_mac
+      ];
+
+      launchd.user.agents.gpg-import-signing-key = {
+        serviceConfig = {
+          ProgramArguments = [
+            "${pkgs.gnupg}/bin/gpg"
+            "--batch"
+            "--quiet"
+            "--import"
+            config.sops.secrets.gpg-signing-key.path
+          ];
+          RunAtLoad = true;
+        };
+      };
+
+      system.activationScripts.postActivation.text = ''
+        home=/Users/${user}
+        mkdir -p "$home/.gnupg"
+        chmod 700 "$home/.gnupg"
+        install -m 600 ${conf} "$home/.gnupg/gpg-agent.conf"
+        chown -R ${user} "$home/.gnupg"
+        sudo -u ${user} ${pkgs.gnupg}/bin/gpgconf --kill gpg-agent || true
+      '';
+    };
 }

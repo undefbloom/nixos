@@ -1,5 +1,6 @@
-{ inputs, moduleWithSystem, ... }: {
-  flake.nixosModules.zsh = moduleWithSystem (
+{ inputs, moduleWithSystem, ... }:
+let
+  common = moduleWithSystem (
     { pkgs, self', ... }: {
       nixpkgs.overlays = [
         (final: prev: {
@@ -10,10 +11,14 @@
       programs.zsh.enable = true;
     }
   );
-
+in
+{
   perSystem = { pkgs, lib, ... }: {
     packages.zsh = inputs.wrappers.wrappers.zsh.wrap {
       inherit pkgs;
     };
   };
+
+  flake.nixosModules.zsh = common;
+  flake.darwinModules.zsh = common;
 }
