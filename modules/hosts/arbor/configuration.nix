@@ -16,8 +16,6 @@
       owl = "greenhouse:80";
       bee = "greenhouse:80";
       magpie = "greenhouse:80";
-      spider = "greenhouse:80";
-      cricket = "greenhouse:80";
     };
 
     my.caddy-portal.tempRedirects = {
