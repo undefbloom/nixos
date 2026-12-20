@@ -3,8 +3,11 @@
     modules = with self.darwinModules; [
       orchidConfiguration
       core
+      fonts
       cli
       dev
+      ghostty
+      puremac
     ];
   };
 }

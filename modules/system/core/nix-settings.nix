@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  common = { lib, ... }: {
+  common = { lib, pkgs, ... }: {
     nix = {
       settings.experimental-features = lib.mkDefault [
         "nix-command"
@@ -14,6 +14,8 @@ let
       };
     };
     nixpkgs.config.allowUnfree = true;
+
+    environment.systemPackages = with pkgs; [ nixfmt ];
   };
 in
 {
