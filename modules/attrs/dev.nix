@@ -1,6 +1,9 @@
 { self, ... }:
 let
-  names = [ "direnv" ];
+  names = [
+    "direnv"
+    "lazygit"
+  ];
   mkCli = modules: { imports = map (n: modules.${n}) names; };
 in
 {

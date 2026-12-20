@@ -6,6 +6,7 @@ let
     "git"
     "hyfetch"
     "starship"
+    "ripgrep"
   ];
   mkCli = modules: { imports = map (n: modules.${n}) names; };
 in

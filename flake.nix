@@ -16,7 +16,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nvim.url = "git+https://bee.undefbloom.com/undefbloom/nvim";
+    nvim = {
+      url = "git+https://bee.undefbloom.com/undefbloom/nvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     forgejo-nixos-themes = {
       url = "git+https://git.fnord.cx/codec/forgejo-nixos-themes";
