@@ -41,6 +41,8 @@ in
           tag.gpgsign = true;
           gpg.program = "${pkgs.gnupg}/bin/gpg";
           credential.helper = if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "store";
+		  fetch.prune = true;
+		  push.autoSetupRemote = true;
         };
       };
     };
