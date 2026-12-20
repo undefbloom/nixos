@@ -201,11 +201,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1797725476,
-        "narHash": "sha256-A5A8TamFbC9i70OKCv2zFXM3FOsKYGhwQtfKyEqsVFQ=",
+        "lastModified": 1797727988,
+        "narHash": "sha256-llmgOTYryDa7gWjHXiM3lwHJXlyNzKPY5sz9ghocaZ8=",
         "ref": "refs/heads/main",
-        "rev": "365fdaf9a950ff8f92b096376d51a9749854af1a",
-        "revCount": 3,
+        "rev": "ed69e2bd3123ff4a8c7fd811ffad506e7b56441c",
+        "revCount": 5,
         "type": "git",
         "url": "https://bee.undefbloom.com/undefbloom/nvim"
       },

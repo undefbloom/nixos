@@ -1,4 +1,9 @@
-{ self, ... }: {
-  flake.nixosModules.dev.imports = with self.nixosModules; [ direnv ];
-  flake.darwinModules.dev.imports = with self.darwinModules; [ direnv ];
+{ self, ... }:
+let
+  names = [ "direnv" ];
+  mkCli = modules: { imports = map (n: modules.${n}) names; };
+in
+{
+  flake.nixosModules.dev = mkCli self.nixosModules;
+  flake.darwinModules.dev = mkCli self.darwinModules;
 }

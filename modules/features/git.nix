@@ -15,7 +15,7 @@ let
       programs.gnupg.agent.enable = true;
 
       sops.secrets.gpg-signing-key = {
-        sopsFile = ../../../secrets/git.yaml;
+        sopsFile = ../../secrets/git.yaml;
         owner = config.my.user.name;
       };
     };
@@ -40,7 +40,7 @@ in
           commit.gpgsign = true;
           tag.gpgsign = true;
           gpg.program = "${pkgs.gnupg}/bin/gpg";
-          credential.helper = if pkgs.stdenv.isDarwin then "osxkeychain" else "store";
+          credential.helper = if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "store";
         };
       };
     };
