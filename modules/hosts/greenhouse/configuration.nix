@@ -5,6 +5,7 @@
     networking.hostName = "greenhouse";
     my.domain = "undefbloom.com";
     my.trustedProxies = [ "100.92.151.69" ];
+    my.tangled.admin-dids = [ "did:plc:7v6wpxtgnwe3bsikcuoczgpi" ];
 
     # Enable NFS
     boot.supportedFilesystems = [ "nfs" ];

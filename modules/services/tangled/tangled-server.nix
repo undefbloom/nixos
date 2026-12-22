@@ -7,6 +7,9 @@
         type = lib.types.str;
         default = "weaver";
       };
+      admin-dids = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+      };
     };
 
     config =
@@ -26,7 +29,7 @@
           settings = {
             server = {
               hostname = "${subdomain}.${domain}";
-              admins = [ "did:plc:z72cvhnlvs5paisj2bfgx634" ];
+              admins = config.my.tangled.admin-dids;
               ssh_listen_addr = "127.0.0.1:2222";
             };
             atproto.plc_directory = "https://plc.directory";
