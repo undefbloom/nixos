@@ -10,9 +10,7 @@
       forgejo
       minecraft-server
       immich
-      searxng
-      ollama
-      open-webui
+      tranquil-pds
     ];
   };
 }

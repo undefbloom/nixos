@@ -29,10 +29,7 @@
       url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    linearjo = {
-      url = "git+https://git.harivan.sh/harivansh-afk/linearjo";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    inputs.tranquil.url = "git+https://tangled.org/tranquil.farm/tranquil-pds";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
