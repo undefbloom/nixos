@@ -40,16 +40,16 @@
               trusted_proxy_header = "x-forwarded-for";
               trusted_proxies = config.my.trustedProxies;
             };
-            sync = {
-              indexers = [
-                {
-                  did = "did:web:mirror.tangled.network";
-                  lxm = [
-                    "com.atproto.sync.getRepo"
-                  ];
-                }
-              ];
-            };
+            sync.indexers =
+              map
+                (did: {
+                  inherit did;
+                  lxm = [ "com.atproto.sync.getRepo" ];
+                })
+                [
+                  "did:web:mirror.tangled.network"
+                  "did:web:mirror.next.tangled.org"
+                ];
           };
         };
 
