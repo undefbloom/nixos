@@ -5,9 +5,15 @@
         type = lib.types.str;
         default = "snail";
       };
-      email-name = lib.mkOption {
-        type = lib.types.str;
-        default = "noreply";
+      email = {
+        address-name = lib.mkOption {
+          type = lib.types.str;
+          default = "noreply";
+        };
+        display-name = lib.mkOption {
+          type = lib.types.str;
+          default = "Snail PDS";
+        };
       };
     };
 
@@ -15,7 +21,8 @@
       let
         subdomain = config.my.tranquil-pds.subdomain;
         domain = config.my.domain;
-        email-name = config.my.tranquil-pds.email-name;
+        email-address-name = config.my.tranquil-pds.email.address-name;
+        email-display-name = config.my.tranquil-pds.email.display-name;
       in
       {
         sops.secrets.tranquil-pds-jwt-secret = { };
@@ -35,7 +42,10 @@
           database.createLocally = true;
           settings = {
             server.hostname = "${subdomain}.${domain}";
-            email.from_address = "${email-name}@${subdomain}.${domain}";
+            email = {
+              from_address = "${email-address-name}@${subdomain}.${domain}";
+              from_name = email-display-name;
+            };
           };
           environmentFiles = [ config.sops.templates.tranquil-pds.path ];
         };
