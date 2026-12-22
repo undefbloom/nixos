@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.tangled-edge = { ... }: {
+  flake.nixosModules.tangled-edge = { config, ... }: {
     services.openssh.ports = [ 2200 ];
 
     # Forward port 22 as port 2222 via tailscale to greenhouse
