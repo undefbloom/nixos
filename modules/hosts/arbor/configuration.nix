@@ -19,7 +19,7 @@
     };
 
     my.caddy-portal.onDemand = {
-      ask = "http://greenhouse:3000/.well-known/caddy/ask";
+      ask = "http://greenhouse:80/.well-known/caddy/ask";
       proxies = {
         snail = "greenhouse:80";
         "*.snail" = "greenhouse:80";
