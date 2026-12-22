@@ -51,6 +51,7 @@
 
         # Reverse Proxy Setup
         my.proxy.${subdomain}.port = 5555;
+        networking.firewall.allowedTCPPorts = [ 2222 ];
       };
   };
 }
