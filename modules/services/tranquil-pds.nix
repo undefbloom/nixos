@@ -1,14 +1,21 @@
 { lib, ... }: {
   flake.nixosModules.tranquil-pds = { config, ... }: {
-    options.my.tranquil-pds.subdomain = lib.mkOption {
-      type = lib.types.str;
-      default = "snail";
+    options.my.tranquil-pds = {
+      subdomain = lib.mkOption {
+        type = lib.types.str;
+        default = "snail";
+      };
+      email-name = lib.mkOption {
+        type = lib.types.str;
+        default = "noreply";
+      };
     };
 
     config =
       let
         subdomain = config.my.tranquil-pds.subdomain;
         domain = config.my.domain;
+        email-name = config.my.tranquil-pds.email-name;
       in
       {
         sops.secrets.tranquil-pds-jwt-secret = { };
@@ -28,6 +35,7 @@
           database.createLocally = true;
           settings = {
             server.hostname = "${subdomain}.${domain}";
+            email.from_address = "${email-name}@${subdomain}.${domain}";
           };
           environmentFiles = [ config.sops.templates.tranquil-pds.path ];
         };
