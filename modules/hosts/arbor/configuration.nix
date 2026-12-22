@@ -5,9 +5,6 @@
     networking.hostName = "arbor";
     my.domain = "undefbloom.com";
 
-    # Setup SOPS to point to the actual file
-    sops.defaultSopsFile = ../../../secrets/arbor.yaml;
-
     # Configure Caddy
     my.caddy.acmeEmail = "lea@anhalt.me";
 

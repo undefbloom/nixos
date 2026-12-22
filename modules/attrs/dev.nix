@@ -4,7 +4,10 @@ let
     "direnv"
     "lazygit"
   ];
-  mkCli = modules: { imports = map (n: modules.${n}) names; };
+  mkCli = modules: {
+    imports = map (n: modules.${n}) names;
+    my.git.sign = true;
+  };
 in
 {
   flake.nixosModules.dev = mkCli self.nixosModules;

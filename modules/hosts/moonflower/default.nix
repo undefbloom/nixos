@@ -2,8 +2,7 @@
   flake.nixosConfigurations.moonflower = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       moonflowerConfiguration
-      system-personal
-      plasma
+      system-personal-nixos
       steamdeck
     ];
   };

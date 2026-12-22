@@ -4,107 +4,62 @@
   ...
 }:
 let
-  common =
-    {
-      config,
-      pkgs,
-      lib,
-      ...
-    }:
-    {
-      programs.gnupg.agent.enable = true;
+  options = { lib, ... }: {
+    options.my.git.sign = lib.mkEnableOption "SSH commit signing";
+  };
 
-      sops.secrets.gpg-signing-key = {
-        sopsFile = ../../secrets/git.yaml;
-        owner = config.my.user.name;
-      };
+  gitFor =
+    config: pkgs:
+    self.packages.${pkgs.stdenv.hostPlatform.system}.${
+      if config.my.git.sign then "git-signing" else "git"
     };
 in
 {
   perSystem =
-    {
-      pkgs,
-      lib,
-      self',
-      ...
-    }:
-    {
-      packages.git = inputs.wrappers.wrappers.git.wrap {
-        inherit pkgs;
-        settings = {
-          user = {
-            email = "lea@anhalt.me";
-            name = "Lea Anhalt";
-            signingkey = "2D096CBBD80E9D00";
-          };
-          commit.gpgsign = true;
-          tag.gpgsign = true;
-          gpg.program = "${pkgs.gnupg}/bin/gpg";
-          credential.helper = if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "store";
-		  fetch.prune = true;
-		  push.autoSetupRemote = true;
-        };
+    { pkgs, ... }:
+    let
+      name = "Lea Anhalt";
+      email = "lea@anhalt.me";
+      keys = [
+        # MacBook
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgs7XcyM955HeXFHc87jCGzhZbuxsZpxg0QsIWDaoqm orchid"
+      ];
+      allowedSigners = pkgs.writeText "allowed_signers" (
+        pkgs.lib.concatMapStrings (k: "${email} ${k}\n") keys
+      );
+
+      base = {
+        user = { inherit name email; };
+        fetch.prune = true;
+        push.autoSetupRemote = true;
+        init.defaultBranch = "main";
       };
+
+      signing = {
+        gpg.format = "ssh";
+        gpg.ssh.allowedSignersFile = "${allowedSigners}";
+        user.signingkey = "~/.ssh/id_ed25519.pub";
+        commit.gpgsign = true;
+        tag.gpgsign = true;
+      };
+
+      mkGit = settings: inputs.wrappers.wrappers.git.wrap { inherit pkgs settings; };
+    in
+    {
+      packages.git = mkGit base;
+      packages.git-signing = mkGit (pkgs.lib.recursiveUpdate base signing);
     };
 
   flake.nixosModules.git = { config, pkgs, ... }: {
-    imports = [ common ];
-
+    imports = [ options ];
     programs.git = {
       enable = true;
-      package = self.packages.${pkgs.stdenv.hostPlatform.system}.git;
-    };
-
-    programs.gnupg.agent.pinentryPackage = pkgs.pinentry-all;
-
-    systemd.user.services.gpg-import-signing-key = {
-      description = "Import git signing key";
-      wantedBy = [ "default.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-      script = ''
-        ${pkgs.gnupg}/bin/gpg --batch --quiet --import ${config.sops.secrets.gpg-signing-key.path}
-      '';
+      package = gitFor config pkgs;
     };
   };
 
-  flake.darwinModules.git =
-    { config, pkgs, ... }:
-    let
-      user = config.my.user.name;
-      conf = pkgs.writeText "gpg-agent.conf" ''
-        pinentry-program ${pkgs.pinentry_mac}/bin/pinentry-mac
-      '';
-    in
-    {
-      imports = [ common ];
-      environment.systemPackages = with pkgs; [
-        self.packages.${pkgs.stdenv.hostPlatform.system}.git
-        pinentry_mac
-      ];
-
-      launchd.user.agents.gpg-import-signing-key = {
-        serviceConfig = {
-          ProgramArguments = [
-            "${pkgs.gnupg}/bin/gpg"
-            "--batch"
-            "--quiet"
-            "--import"
-            config.sops.secrets.gpg-signing-key.path
-          ];
-          RunAtLoad = true;
-        };
-      };
-
-      system.activationScripts.postActivation.text = ''
-        home=/Users/${user}
-        mkdir -p "$home/.gnupg"
-        chmod 700 "$home/.gnupg"
-        install -m 600 ${conf} "$home/.gnupg/gpg-agent.conf"
-        chown -R ${user} "$home/.gnupg"
-        sudo -u ${user} ${pkgs.gnupg}/bin/gpgconf --kill gpg-agent || true
-      '';
-    };
+  flake.darwinModules.git = { config, pkgs, ... }: {
+    imports = [ options ];
+    environment.systemPackages = [ (gitFor config pkgs) ];
+  };
 }
