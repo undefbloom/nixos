@@ -17,9 +17,9 @@
         sops.secrets.tranquil-pds-discord-bot-token = { };
 
         sops.templates.tranquil-pds.content = ''
-          jwt_secret="${config.sops.placeholder.tranquil-pds-jwt-secret}"
-          dpop_secret="${config.sops.placeholder.tranquil-pds-dpop-secret}"
-          master_key="${config.sops.placeholder.tranquil-pds-master-key}"
+          JWT_SECRET="${config.sops.placeholder.tranquil-pds-jwt-secret}"
+          DPOP_SECRET="${config.sops.placeholder.tranquil-pds-dpop-secret}"
+          MASTER_KEY="${config.sops.placeholder.tranquil-pds-master-key}"
           DISCORD_BOT_TOKEN=${config.sops.placeholder.tranquil-pds-discord-bot-token}
         '';
 
