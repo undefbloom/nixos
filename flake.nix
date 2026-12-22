@@ -29,7 +29,8 @@
       url = "github:Jovian-Experiments/Jovian-NixOS";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    inputs.tranquil.url = "git+https://tangled.org/tranquil.farm/tranquil-pds";
+
+    tranquil.url = "git+https://tangled.org/tranquil.farm/tranquil-pds";
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

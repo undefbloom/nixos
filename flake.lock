@@ -165,6 +165,19 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1794495034,
+        "narHash": "sha256-QG/HY0t5t3sfT2ozW/Ikis5Klqf0X4nfTuLvFaBpNno=",
+        "rev": "2074cc672349f14240fb7ea90d509e0b643e9dd4",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1118975.2074cc672349/nixexprs.tar.xz?lastModified=1794495034&rev=2074cc672349f14240fb7ea90d509e0b643e9dd4"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1796739320,
         "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
         "owner": "NixOS",
@@ -210,6 +223,7 @@
         "nixpkgs": "nixpkgs",
         "nvim": "nvim",
         "sops-nix": "sops-nix",
+        "tranquil": "tranquil",
         "wrappers": "wrappers_2"
       }
     },
@@ -233,6 +247,24 @@
         "type": "github"
       }
     },
+    "tranquil": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797839274,
+        "narHash": "sha256-02da6kYWGqjL1uy2EH/ji74VSLqaYFwrPI6c62n+T7w=",
+        "ref": "refs/heads/main",
+        "rev": "c43eae06579ea7dde7e4114b13d52cd6ae5c5d55",
+        "revCount": 802,
+        "type": "git",
+        "url": "https://tangled.org/tranquil.farm/tranquil-pds"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://tangled.org/tranquil.farm/tranquil-pds"
+      }
+    },
     "wrappers": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -253,7 +285,7 @@
     },
     "wrappers_2": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1797338853,
