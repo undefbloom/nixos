@@ -46,7 +46,7 @@
               server = {
                 DOMAIN = "${subdomain}.${domain}";
                 ROOT_URL = "https://${srv.DOMAIN}/";
-                HTTP_PORT = 3000;
+                HTTP_PORT = 3333;
                 SSH_PORT = head config.services.openssh.ports;
               };
 
