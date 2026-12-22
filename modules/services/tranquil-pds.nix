@@ -42,6 +42,7 @@
 
         # Reverse proxy setup
         my.proxy.${subdomain}.port = config.services.tranquil-pds.settings.server.port;
+        my.proxy."*.${subdomain}".port = config.services.tranquil-pds.settings.server.port;
       };
   };
 }
