@@ -5,6 +5,7 @@
       system-server
       caddy-portal
       portal-forward
+      tangled-edge
     ];
   };
 }

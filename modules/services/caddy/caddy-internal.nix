@@ -10,11 +10,6 @@
       imports = [ self.nixosModules.caddy ];
 
       options.my = {
-        caddy.trustedProxies = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          default = [ ];
-        };
-
         proxy = lib.mkOption {
           default = { };
           type = lib.types.attrsOf (
@@ -44,8 +39,8 @@
             hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
           };
           environmentFile = config.sops.secrets."caddy-env".path;
-          globalConfig = lib.mkIf (config.my.caddy.trustedProxies != [ ]) ''
-            servers { trusted_proxies static ${lib.concatStringsSep " " config.my.caddy.trustedProxies} }
+          globalConfig = lib.mkIf (config.my.trustedProxies != [ ]) ''
+            servers { trusted_proxies static ${lib.concatStringsSep " " config.my.trustedProxies} }
             	'';
 
           virtualHosts = lib.mkMerge (

@@ -17,6 +17,7 @@
       bee = "greenhouse:80";
       magpie = "greenhouse:80";
       snail = "greenhouse:80";
+      weaver = "greenhouse:80";
     };
 
     my.caddy-portal.tempRedirects = {

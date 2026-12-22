@@ -5,5 +5,6 @@
     cli
     tailscale
     domain
+    trusted-proxies
   ];
 }

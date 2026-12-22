@@ -1,9 +1,10 @@
 { ... }: {
-  flake.nixosModules.greenhouseConfiguration = { pkgs, ... }: {
+  flake.nixosModules.greenhouseConfiguration = { pkgs, config, ... }: {
     imports = [ ./_hardware-configuration.nix ];
 
     networking.hostName = "greenhouse";
     my.domain = "undefbloom.com";
+    my.trustedProxies = [ "100.92.151.69" ];
 
     # Enable NFS
     boot.supportedFilesystems = [ "nfs" ];
@@ -13,7 +14,6 @@
 
     # Configure Caddy
     my.caddy.acmeEmail = "lea@anhalt.me";
-    my.caddy.trustedProxies = [ "100.92.151.69" ];
 
     # LUKS drive encryption setup
     security.tpm2.enable = true;

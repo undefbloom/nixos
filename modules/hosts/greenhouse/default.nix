@@ -11,6 +11,7 @@
       minecraft-server
       immich
       tranquil-pds
+      tangled-server
     ];
   };
 }
