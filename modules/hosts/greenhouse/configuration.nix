@@ -4,7 +4,11 @@
 
     networking.hostName = "greenhouse";
     my.domain = "undefbloom.com";
-    my.trustedProxies = [ "100.92.151.69" ];
+    my.trustedProxies = [
+      "100.92.151.69"
+      "127.0.0.1"
+      "::1"
+    ];
     my.tangled.admin-dids = [ "did:plc:7v6wpxtgnwe3bsikcuoczgpi" ];
 
     # Enable NFS
