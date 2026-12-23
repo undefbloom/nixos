@@ -33,7 +33,6 @@
         privateRepos = true;
         htpasswd-file = config.sops.secrets."restic/htpasswd".path;
       };
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8000 ];
 
       services.restic.backups = lib.genAttrs hosts (h: {
         user = "restic";
@@ -49,5 +48,8 @@
           Persistent = true;
         };
       });
+
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8000 ];
+      systemd.services.restic-rest-server.unitConfig.RequiresMountsFor = dir;
     };
 }
