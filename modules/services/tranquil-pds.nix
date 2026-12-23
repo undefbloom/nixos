@@ -53,16 +53,6 @@
         # Reverse proxy setup
         my.proxy.${subdomain}.port = config.services.tranquil-pds.settings.server.port;
         my.proxy."*.${subdomain}".port = config.services.tranquil-pds.settings.server.port;
-
-        # Fix headers for some requests
-        services.caddy.virtualHosts."${subdomain}${domain}".extraConfig = ''
-          @noAppView {
-            path /xrpc/app.bsky.*
-            not path /xrpc/app.bsky.actor.getPreferences /xrpc/app.bsky.actor.putPreferences
-            not header Atproto-Proxy *
-          }
-          request_header @noAppView Atproto-Proxy did:web:api.bsky.app#bsky_appview
-        '';
       };
   };
 }

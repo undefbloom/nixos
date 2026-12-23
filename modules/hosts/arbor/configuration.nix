@@ -24,6 +24,16 @@
       };
     };
 
+    # Fix headers for some requests (TEMP)
+    services.caddy.virtualHosts."snail.undefbloom.com".extraConfig = ''
+      @noAppView {
+        path /xrpc/app.bsky.*
+        not path /xrpc/app.bsky.actor.getPreferences /xrpc/app.bsky.actor.putPreferences
+        not header Atproto-Proxy *
+      }
+      request_header @noAppView Atproto-Proxy did:web:api.bsky.app#bsky_appview
+    '';
+
     my.caddy-portal.tempRedirects = {
       "${config.my.domain}" = "https://lnk.bio/undefbloom";
       "www.${config.my.domain}" = "https://lnk.bio/undefbloom";
