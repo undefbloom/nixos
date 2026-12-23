@@ -12,6 +12,7 @@
       immich
       tranquil-pds
       tangled-server
+      git-mirror
     ];
   };
 }

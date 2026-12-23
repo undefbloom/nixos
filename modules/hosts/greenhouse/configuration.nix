@@ -9,7 +9,42 @@
       "127.0.0.1"
       "::1"
     ];
+
+    # Setup Tangled Knot
     my.tangled.admin-dids = [ "did:plc:7v6wpxtgnwe3bsikcuoczgpi" ];
+
+    # Setup git mirroring
+    my.git-mirror.repos = {
+      nixos = {
+        from = "https://tangled.org/did:plc:b4bpdmf67tugkzz67h3cdzu6";
+        to = "git@github.com:undefbloom/nixos.git";
+      };
+
+      moss = {
+        from = "https://tangled.org/did:plc:2djjze2aopbpapzbcan7pqwr";
+        to = "git@github.com:undefbloom/moss.git";
+      };
+
+      nvim = {
+        from = "https://tangled.org/did:plc:ycreevsu5cnbtf45bqspe74s";
+        to = "git@github.com:undefbloom/nvim.git";
+      };
+
+      valolink = {
+        from = "https://tangled.org/did:plc:dtpm3sugbwlsnh3gray4cyou";
+        to = "git@github.com:undefbloom/valolink.git";
+      };
+
+      yeet-mc = {
+        from = "https://tangled.org/did:plc:tjcyaf4xqxyiabkphy3io2zx";
+        to = "git@github.com:undefbloom/yeet-mc.git";
+      };
+
+      undefbloom = {
+        from = "https://tangled.org/did:plc:bbz4fwzyohrijpxdoc34gapg";
+        to = "git@github.com:undefbloom/undefbloom.git";
+      };
+    };
 
     # Enable NFS
     boot.supportedFilesystems = [ "nfs" ];
