@@ -1,4 +1,4 @@
-{ ... }: {
+{ self, ... }: {
   flake.nixosModules.greenhouseConfiguration = { pkgs, config, ... }: {
     imports = [ ./_hardware-configuration.nix ];
 
@@ -50,7 +50,7 @@
     boot.supportedFilesystems = [ "nfs" ];
 
     # Setup SOPS to point to the actual file
-    sops.defaultSopsFile = ../../../secrets/greenhouse.yaml;
+    sops.defaultSopsFile = "${self}/secrets/greenhouse.yaml";
 
     # Configure Caddy
     my.caddy.acmeEmail = "lea@anhalt.me";
@@ -69,5 +69,14 @@
       device = "/dev/disk/by-uuid/10037492-ff7c-481f-b9cc-a1e877fabea8";
       crypttabExtraOpts = [ "tpm2-device=auto" ];
     };
+
+    # Configure backups
+    my.backup.stopServices = [
+      "forgejo"
+      "jellyfin"
+      "minecraft-server"
+      "seerr"
+      "knot-rs"
+    ];
   };
 }

@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ self, lib, ... }: {
   flake.nixosModules.soilConfiguration = { pkgs, config, ... }: {
     imports = [ ./_hardware-configuration.nix ];
 
@@ -19,7 +19,7 @@
     boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
 
     # Setup SOPS to point to the actual file
-    sops.defaultSopsFile = ../../../secrets/soil.yaml;
+    sops.defaultSopsFile = "${self}/secrets/soil.yaml";
 
     # Seteup ZFS
     networking.hostId = "d67abea8";

@@ -8,6 +8,9 @@ creation_rules:
   - path_regex: secrets/user.yaml
     key_groups:
       - age: [ *admin, *soil, *greenhouse, *arbor, *moonflower ]
+  - path_regex: secrets/backup.yaml
+    key_groups:
+      - age: [ *admin, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets/soil.yaml$
     key_groups:
       - age: [ *admin, *soil ]

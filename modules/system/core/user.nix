@@ -1,4 +1,9 @@
-{ moduleWithSystem, lib, ... }:
+{
+  self,
+  moduleWithSystem,
+  lib,
+  ...
+}:
 let
   common = moduleWithSystem (
     { self', ... }: { config, ... }: {
@@ -24,7 +29,7 @@ in
 
     config = {
       sops.secrets.user-password = {
-        sopsFile = ../../../secrets/user.yaml;
+        sopsFile = "${self}/secrets/user.yaml";
         neededForUsers = true;
       };
 

@@ -7,5 +7,6 @@
     smb-server
     cli
     tailscale
+    backup-server
   ];
 }

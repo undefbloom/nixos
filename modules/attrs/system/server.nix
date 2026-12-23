@@ -6,5 +6,6 @@
     tailscale
     domain
     trusted-proxies
+    backup
   ];
 }
