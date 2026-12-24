@@ -7,6 +7,7 @@
       ssh
       firewall
       sops
+      rebuild
     ];
 
     system.stateVersion = "26.05";
@@ -17,6 +18,7 @@
       user
       nix
       sops
+      rebuild
     ];
 
     system.configurationRevision = self.rev or self.dirtyRev or null;

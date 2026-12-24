@@ -50,10 +50,13 @@ in
             "wheel"
           ];
           openssh.authorizedKeys.keys = [
-            # MacBook
-            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgs7XcyM955HeXFHc87jCGzhZbuxsZpxg0QsIWDaoqm orchid"
+            # Orchid (MacBook)
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgs7XcyM955HeXFHc87jCGzhZbuxsZpxg0QsIWDaoqm Orchid"
 
-            # Termius (iOS)
+            # Dahlia (Windows)
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/phV2FxL1+joEwPGphAjbdEYBW1P8SVMMG/SLA0Miw Dahlia"
+
+            # Primrose (Termius iOS)
             "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBrm11sS8KEXo3QY6LsmGKjMyIETDeKFcECbmkpiRh3tvWoio0Gf55kDX0yenYtAYg1+0bbHeaJZQ4LtndabvCU="
           ];
         };

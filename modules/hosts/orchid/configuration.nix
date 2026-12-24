@@ -7,5 +7,9 @@
     };
 
     my.user.name = "tim";
+
+    networking.hostName = "orchid";
+    networking.localHostName = "orchid";
+    networking.computerName = "Orchid";
   };
 }
