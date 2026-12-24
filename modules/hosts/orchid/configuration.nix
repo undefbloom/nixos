@@ -1,5 +1,5 @@
 { ... }: {
-  flake.darwinModules.orchidConfiguration = { nixpkgs, ... }: {
+  flake.darwinModules.orchidConfiguration = { nixpkgs, pkgs, ... }: {
     nixpkgs.hostPlatform = "aarch64-darwin";
     homebrew = {
       enable = true;
