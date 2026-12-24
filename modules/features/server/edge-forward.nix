@@ -17,7 +17,7 @@
           lib.types.submodule {
             options = {
               proto = lib.mkOption {
-                type = lib.types.nonEmptylistOf (
+                type = lib.types.nonEmptyListOf (
                   lib.types.enum [
                     "tcp"
                     "udp"
