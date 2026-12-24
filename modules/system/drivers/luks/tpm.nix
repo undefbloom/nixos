@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.tpm-unlock = { lib, ... }: {
+  flake.nixosModules.luks-tpm = { lib, ... }: {
     options.boot.initrd.luks.devices = lib.mkOption {
       type = lib.types.attrsOf (
         lib.types.submodule {

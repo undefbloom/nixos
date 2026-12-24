@@ -46,8 +46,31 @@
       };
     };
 
-    # Enable NFS
+    # Enable NFS and mount NFS directories from soil
     boot.supportedFilesystems = [ "nfs" ];
+
+    fileSystems."/mnt/soil/media" = {
+      device = "soil:/tank/media";
+      fsType = "nfs4";
+      options = [
+        "nfsvers=4.2"
+        "_netdev"
+        "x-systemd.automount"
+        "noauto"
+        "x-systemd.idle-timeout=600"
+      ];
+    };
+
+    fileSystems."/mnt/soil/immich" = {
+      device = "soil:/tank/immich";
+      fsType = "nfs4";
+      options = [
+        "nfsvers=4.2"
+        "_netdev"
+        "x-systemd.automount"
+        "noauto"
+      ];
+    };
 
     # Setup SOPS to point to the actual file
     sops.defaultSopsFile = "${self}/secrets/greenhouse.yaml";
