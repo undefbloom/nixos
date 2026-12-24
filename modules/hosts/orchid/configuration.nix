@@ -11,5 +11,21 @@
     networking.hostName = "orchid";
     networking.localHostName = "orchid";
     networking.computerName = "Orchid";
+
+    system.defaults = {
+      dock.persistent-apps = [
+        "/Applications/Search.app"
+        "${pkgs.ghostty}/Applications/Ghostty.app"
+        "/System/Applications/Mail.app"
+        "/Applications/Visual Studio Code.app"
+        "/Applictaions/Ableton Live 12 Standard.app"
+        "/Applications/Obsidian.app"
+        "/Applications/Steam.app"
+        "/Applications/Discord.app"
+        "/System/Applications/Music.app"
+      ];
+      loginwindow.GuestEnabled = false;
+      NSGlobalDomain.AppleInterfaceStyleSwitchesAutomatically = true;
+    };
   };
 }
