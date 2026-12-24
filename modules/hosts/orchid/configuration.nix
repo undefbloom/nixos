@@ -18,7 +18,7 @@
         "${pkgs.ghostty-bin}/Applications/Ghostty.app"
         "/System/Applications/Mail.app"
         "/Applications/Visual Studio Code.app"
-        "/Applictaions/Ableton Live 12 Standard.app"
+        "/Applications/Ableton Live 12 Standard.app"
         "/Applications/Obsidian.app"
         "/Applications/Steam.app"
         "/Applications/Discord.app"
