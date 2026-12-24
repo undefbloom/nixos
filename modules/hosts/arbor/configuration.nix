@@ -36,7 +36,12 @@
     # Configure forwards
     my.portal-forward.forwards.minecraft = {
       port = 25565;
-      to = "100.92.151.69:25565";
+      to = "greenhouse:25565";
+    };
+
+    my.portal-forward.forwards.factorio = {
+      port = 34197;
+      to = "greenhouse:34197";
     };
   };
 }

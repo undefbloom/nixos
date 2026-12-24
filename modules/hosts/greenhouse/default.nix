@@ -11,6 +11,7 @@
       seerr
       forgejo
       minecraft-server
+      factorio-server
       immich
       tranquil-pds
       tangled-server
