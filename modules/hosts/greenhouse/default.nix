@@ -3,6 +3,7 @@
     modules = with self.nixosModules; [
       greenhouseConfiguration
       system-server
+      tpm-unlock
       intel-gpu
       caddy-internal
       jellyfin
