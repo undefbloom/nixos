@@ -17,23 +17,41 @@ in
 
         if [ "$(uname)" = Darwin ]; then
           rebuild_cmd=darwin-rebuild
+          host="$(scutil --get LocalHostName 2>/dev/null || /usr/sbin/scutil --get LocalHostName)"
         else
           rebuild_cmd=nixos-rebuild
+          host="$(uname -n)"
         fi
+
+        if [ -d "$flake/.git" ]; then
+          source="$flake"
+        else
+          source="$remote"
+        fi
+
+        step() {
+          printf '\n\033[1;34m==> %s\033[0m\n' "$1"
+        }
 
         run() {
           if [ -d "$flake/.git" ]; then
-            git -C "$flake" pull --ff-only &&
+            step "Pulling latest changes" &&
+              git -C "$flake" pull --ff-only &&
+              step "Building and switching" &&
               sudo "$rebuild_cmd" switch --flake "$flake"
           else
-            sudo "$rebuild_cmd" switch --flake "$remote" --refresh
+            step "Fetching, building and switching" &&
+              sudo "$rebuild_cmd" switch --flake "$remote" --refresh
           fi
         }
 
+        printf '\033[1m── Rebuilding %s ──\033[0m\n' "$host"
+        printf 'Source: %s\n' "$source"
+
         if run; then
-          printf '\033[42;30m Done! \033[0m\n'
+          printf '\n\033[42;30m Done! \033[0m\n'
         else
-          printf '\033[41;97m Failed \033[0m\n'
+          printf '\n\033[41;97m Failed \033[0m\n'
           exit 1
         fi
       '';
