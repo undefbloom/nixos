@@ -4,6 +4,7 @@ let
     "core"
     "cli"
     "dev"
+    "games"
     "fonts"
     "ghostty"
   ];
