@@ -21,8 +21,11 @@ in
       name = "Lea Anhalt";
       email = "lea@anhalt.me";
       keys = [
-        # MacBook
+        # Orchid (MacBook)
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgs7XcyM955HeXFHc87jCGzhZbuxsZpxg0QsIWDaoqm orchid"
+
+        # Dahlia (Windows)
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/phV2FxL1+joEwPGphAjbdEYBW1P8SVMMG/SLA0Miw Dahlia"
       ];
       allowedSigners = pkgs.writeText "allowed_signers" (
         pkgs.lib.concatMapStrings (k: "${email} ${k}\n") keys
