@@ -49,9 +49,9 @@ in
         printf 'Source: %s\n' "$source"
 
         if run; then
-          printf '\n\033[42;30m Done! \033[0m\n'
+          printf '\n\033[1;32m==> Done!\033[0m\n'
         else
-          printf '\n\033[41;97m Failed \033[0m\n'
+          printf '\n\033[1;31m==> Failed\033[0m\n'
           exit 1
         fi
       '';
