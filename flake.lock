@@ -430,11 +430,11 @@
         "rev": "ed69e2bd3123ff4a8c7fd811ffad506e7b56441c",
         "revCount": 5,
         "type": "git",
-        "url": "https://bee.undefbloom.com/undefbloom/nvim"
+        "url": "https://tangled.org/undefbloom.com/nvim"
       },
       "original": {
         "type": "git",
-        "url": "https://bee.undefbloom.com/undefbloom/nvim"
+        "url": "https://tangled.org/undefbloom.com/nvim"
       }
     },
     "root": {

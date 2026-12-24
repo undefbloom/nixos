@@ -23,7 +23,7 @@
     tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
 
     nvim = {
-      url = "git+https://bee.undefbloom.com/undefbloom/nvim";
+      url = "git+https://tangled.org/undefbloom.com/nvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
