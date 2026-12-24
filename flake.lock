@@ -199,11 +199,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797619852,
-        "narHash": "sha256-uv9KXuvoxMy1tKPeR46zsC0hDvaE2w7+R/U9n/w44Yc=",
+        "lastModified": 1798059047,
+        "narHash": "sha256-Kj9zdciauSiBsSrVQHCDHbnjspfE2yAEnB5Z6qZUn+E=",
         "owner": "Jovian-Experiments",
         "repo": "Jovian-NixOS",
-        "rev": "e986ae1a97fda5b89dbbebc462393d34009ba385",
+        "rev": "b4aac7aebdba55550b1d4b04ccb524b9ed325313",
         "type": "github"
       },
       "original": {
@@ -241,11 +241,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797826184,
-        "narHash": "sha256-F3Q/AtsAfCZYh64tM68Z9QYr+jjX+nSj7g2GjlFd0eo=",
+        "lastModified": 1798120042,
+        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "b5cf18e386c429d26c9e53d47b03da68cf2121a0",
+        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
         "type": "github"
       },
       "original": {
@@ -551,11 +551,11 @@
         "timeless-fonts-src": "timeless-fonts-src"
       },
       "locked": {
-        "lastModified": 1797971656,
-        "narHash": "sha256-c82ZpBl9H5OSGWELyiSzhE6i0eq4UWVhoi1df6T20jw=",
+        "lastModified": 1798099393,
+        "narHash": "sha256-+Y4EsoM6QDppTKU584IHGCMJHHqUyQFrtPlEw832dgo=",
         "ref": "refs/heads/master",
-        "rev": "6869825e78cbb2fad4944c9e536bab2c97ef9b00",
-        "revCount": 7708,
+        "rev": "b7fbcb9daa5687821ecafb14e40e7dc1dbcd0630",
+        "revCount": 7726,
         "type": "git",
         "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is"
       },
@@ -582,11 +582,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797970881,
-        "narHash": "sha256-IVV9CbaXF/zYu14W8I9NMDRIdAMdAYX7HhXPpthSJ1I=",
+        "lastModified": 1798053976,
+        "narHash": "sha256-MVAiINgycQb83oaurYzzC9G0cYVpFeL98V1dEYcrNH4=",
         "ref": "refs/heads/main",
-        "rev": "f2f441089783ce95b15c996442c922c7be19bba1",
-        "revCount": 804,
+        "rev": "478a26f58d4e36f7bb7cb90a3e7d7649e27f7093",
+        "revCount": 808,
         "type": "git",
         "url": "https://tangled.org/tranquil.farm/tranquil-pds"
       },
