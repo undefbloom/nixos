@@ -15,7 +15,7 @@
     system.defaults = {
       dock.persistent-apps = [
         "/Applications/Search.app"
-        "${pkgs.ghostty}/Applications/Ghostty.app"
+        "${pkgs.ghostty-bin}/Applications/Ghostty.app"
         "/System/Applications/Mail.app"
         "/Applications/Visual Studio Code.app"
         "/Applictaions/Ableton Live 12 Standard.app"
