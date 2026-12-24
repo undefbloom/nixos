@@ -32,7 +32,6 @@
         services.minecraft-server = {
           enable = true;
           openFirewall = true;
-          package = pkgs.papermc;
           declarative = true;
 
           # Server configuration
