@@ -11,7 +11,6 @@
     my.caddy-portal.proxies = {
       firefly = "greenhouse:80";
       owl = "greenhouse:80";
-      bee = "greenhouse:80";
       magpie = "greenhouse:80";
       snail = "greenhouse:80";
       weaver = "greenhouse:80";

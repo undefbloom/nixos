@@ -9,7 +9,6 @@
       caddy-internal
       jellyfin
       seerr
-      forgejo
       minecraft-server
       factorio-server
       immich

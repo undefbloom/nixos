@@ -80,7 +80,6 @@
 
     # Configure backups
     my.backup.stopServices = [
-      "forgejo"
       "jellyfin"
       "minecraft-server"
       "seerr"
