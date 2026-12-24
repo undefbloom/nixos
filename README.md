@@ -1,6 +1,8 @@
 # <img src="https://cdn.simpleicons.org/nixos" alt="NixOS" height="24">&nbsp;My NixOS Configuration
 This is my dendritic NixOS configuration I use for all of my Nix and NixOS compatible devices
 
+[![Built with Nix Flake](https://img.shields.io/badge/Built_with-Nix_Flake-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
+
 # Hosts
 These are all the hosts configured in this configuration, with their general hardware info:
 | Name | | Type | Description | System | Special Hardware Requirements  | Backups |
