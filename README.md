@@ -2,6 +2,7 @@
 This is my dendritic NixOS configuration I use for all of my Nix and NixOS compatible devices
 
 [![Built with Nix Flake](https://img.shields.io/badge/Built_with-Nix_Flake-5277C3?style=for-the-badge&logo=nixos&logoColor=white)](https://nixos.org)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 # Hosts
 These are all the hosts configured in this configuration, with their general hardware info:
