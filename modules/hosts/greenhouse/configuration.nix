@@ -82,6 +82,7 @@
     my.backup.stopServices = [
       "jellyfin"
       "minecraft-server"
+      "factorio"
       "seerr"
       "knot-rs"
     ];
