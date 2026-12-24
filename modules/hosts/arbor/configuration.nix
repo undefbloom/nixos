@@ -1,4 +1,8 @@
-{ ... }: {
+{ ... }:
+let
+  greenhouse = "100.92.252.12";
+in
+{
   flake.nixosModules.arborConfiguration = { pkgs, config, ... }: {
     imports = [ ./_hardware-configuration.nix ];
 
@@ -35,12 +39,12 @@
     # Configure forwards
     my.portal-forward.forwards.minecraft = {
       port = 25565;
-      to = "greenhouse:25565";
+      to = "${greenhouse}:25565";
     };
 
     my.portal-forward.forwards.factorio = {
       port = 34197;
-      to = "greenhouse:34197";
+      to = "${greenhouse}:34197";
     };
   };
 }
