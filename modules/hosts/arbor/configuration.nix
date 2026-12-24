@@ -12,7 +12,7 @@ in
     # Configure Caddy
     my.caddy.acmeEmail = "lea@anhalt.me";
 
-    my.caddy-portal.proxies = {
+    my.caddy-edge.proxies = {
       firefly = "greenhouse:80";
       owl = "greenhouse:80";
       magpie = "greenhouse:80";
@@ -20,14 +20,14 @@ in
       weaver = "greenhouse:80";
     };
 
-    my.caddy-portal.onDemand = {
+    my.caddy-edge.onDemand = {
       ask = "https://snail.undefbloom.com/.well-known/caddy/ask";
       proxies = {
         "*.snail" = "greenhouse:80";
       };
     };
 
-    my.caddy-portal.tempRedirects = {
+    my.caddy-edge.tempRedirects = {
       "${config.my.domain}" = "https://lnk.bio/undefbloom";
       "www.${config.my.domain}" = "https://lnk.bio/undefbloom";
 
@@ -37,12 +37,13 @@ in
     };
 
     # Configure forwards
-    my.portal-forward.forwards.minecraft = {
+    my.edge-forward.forwards.minecraft = {
       port = 25565;
       to = "${greenhouse}:25565";
     };
 
-    my.portal-forward.forwards.factorio = {
+    my.edge-forward.forwards.factorio = {
+      proto = [ "udp" ];
       port = 34197;
       to = "${greenhouse}:34197";
     };

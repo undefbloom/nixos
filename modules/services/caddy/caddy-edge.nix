@@ -1,15 +1,15 @@
 { self, ... }:
 {
-  flake.nixosModules.caddy-portal =
+  flake.nixosModules.caddy-edge =
     { config, lib, ... }:
     let
-      cfg = config.my.caddy-portal;
+      cfg = config.my.caddy-edge;
       domain = config.my.domain;
     in
     {
       imports = [ self.nixosModules.caddy ];
 
-      options.my.caddy-portal = {
+      options.my.caddy-edge = {
         proxies = lib.mkOption {
           type = lib.types.attrsOf lib.types.str;
           default = { };

@@ -1,25 +1,29 @@
 { ... }:
 {
-  flake.nixosModules.portal-forward =
+  flake.nixosModules.edge-forward =
     { config, lib, ... }:
     let
-      cfg = config.my.portal-forward.forwards;
-      rule = _: f: "${f.proto} dport ${toString f.port} dnat to ${f.to}";
-      ports = proto: map (f: f.port) (lib.filter (f: f.proto == proto) (lib.attrValues cfg));
+      cfg = config.my.edge-forward.forwards;
+      rule =
+        _: f:
+        "meta l4proto { ${lib.concatStringsSep ", " f.proto} } th dport ${toString f.port} dnat to ${f.to}";
+      ports = proto: map (f: f.port) (lib.filter (f: lib.elem proto f.proto) (lib.attrValues cfg));
     in
     {
-      options.my.portal-forward.forwards = lib.mkOption {
+      options.my.edge-forward.forwards = lib.mkOption {
         default = { };
         description = "Public port forwards from this host to a tailnet host.";
         type = lib.types.attrsOf (
           lib.types.submodule {
             options = {
               proto = lib.mkOption {
-                type = lib.types.enum [
-                  "tcp"
-                  "udp"
-                ];
-                default = "tcp";
+                type = lib.types.nonEmptylistOf (
+                  lib.types.enum [
+                    "tcp"
+                    "udp"
+                  ]
+                );
+                default = [ "tcp" ];
               };
               port = lib.mkOption { type = lib.types.port; };
               to = lib.mkOption {
@@ -47,8 +51,6 @@
             }
           '';
         };
-        networking.firewall.allowedTCPPorts = ports "tcp";
-        networking.firewall.allowedUDPPorts = ports "udp";
       };
     };
 }

@@ -3,8 +3,8 @@
     modules = with self.nixosModules; [
       arborConfiguration
       system-server
-      caddy-portal
-      portal-forward
+      caddy-edge
+      edge-forward
       tangled-edge
     ];
   };
