@@ -14,6 +14,7 @@
 
     system.defaults = {
       dock.persistent-apps = [
+        "/System/Applications/Apps.app"
         "/Applications/Search.app"
         "${pkgs.ghostty-bin}/Applications/Ghostty.app"
         "/System/Applications/Mail.app"

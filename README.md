@@ -114,7 +114,7 @@ tailscale status
 For the hosts to properly communicate via Tailscale the following needs to be set in terms of tags on machines and access control policies:
 | Host | Tag | Allowed Outgoing Policies |
 | --- | --- | --- |
-| arbor | tag:edge | tag:server:2222, tag:storage:8000, tag:server:80, tag:server:443, tag:server:25565 |
+| arbor | tag:edge | tag:server:2222, tag:storage:8000, tag:server:80, tag:server:443, tag:server:25565, tag:server:34197 |
 | greenhouse | tag:server | tag:storage:8000, tag:storage:111, tag:storage:2049 |
 | soil | tag:storage  | - |
 
