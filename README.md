@@ -6,6 +6,6 @@ These are all the hosts configured in this configuration, with their general har
 | --- | --- | --- | --- | --- |
 | arbor | ![server](https://api.iconify.design/lucide/server.svg?color=%23888888)️ ️Server | External VPS that acts as the edge | x86_64-linux | - |
 | greenhouse |  ![server](https://api.iconify.design/lucide/server.svg?color=%23888888) ️Server | My old laptop, reused as the compute server | x86_64-linux | Intel GPU, TPM |
-| soil | ![server](https://api.iconify.design/lucide/server.svg?color=%23888888) Server | Rock-5C NAS, acts as NAS and bulk storage | aarch64-linux | Rock 5C , Existing ZFS Pool |
+| soil | ![server](https://api.iconify.design/lucide/server.svg?color=%23888888) Server | Rock-5C NAS, acts as NAS and bulk storage | aarch64-linux | Rock 5C, eMMC Chip |
 | orchid | ![personal](https://api.iconify.design/lucide/laptop.svg?color=%23888888) Personal | [nix-darwin](https://github.com/nix-darwin/nix-darwin) on my MacBook | aarch64-darwin | MacBook |
 | moonflower | ![personal](https://api.iconify.design/lucide/laptop.svg?color=%23888888) Personal  | [Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) on my Steamdeck | x86_64-linux | Steamdeck |
