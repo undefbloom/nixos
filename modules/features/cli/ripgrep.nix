@@ -2,7 +2,7 @@
 let
   common = moduleWithSystem (
     { self', ... }: {
-      environment.systemPackages = [ self'.packages.direnv ];
+      environment.systemPackages = [ self'.packages.ripgrep ];
     }
   );
 in
