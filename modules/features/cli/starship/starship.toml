@@ -56,7 +56,7 @@ symbol = ""
 
 [git_status]
 style = "bg:#26233a fg:#eb6f92"
-format = "[](fg:#26233a)([$all_status $ahead_behind]($style))[](fg:#26233a) "
+format = "[](fg:#26233a)([($all_status )$ahead_behind]($style))[](fg:#26233a) "
 up_to_date = "[ ✓ ](bg:#26233a fg:#c4a7e7)"
 untracked = "[?$count](bg:#26233a fg:#f6c177)"
 stashed = "[\\$](bg:#26233a fg:#c4a7e7)"
