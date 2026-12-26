@@ -24,12 +24,12 @@
           restartUnits = [ "radicale.service" ];
         };
 
-        environment.systemPackages = [
-          pkgs.python314Packages.hypercorn
-        ];
-
         services.radicale = {
           enable = true;
+          package = pkgs.radicale.overridePythonAttrs (old: {
+            dependencies = (old.dependencies or [ ]) ++ [ pkgs.python3Packages.hypercorn ];
+          });
+
           settings = {
             server = {
               type = "hypercorn";
