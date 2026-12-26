@@ -24,6 +24,10 @@
           restartUnits = [ "radicale.service" ];
         };
 
+        environment.systemPackages = [
+          pkgs.python315Packages.hypercorn
+        ];
+
         services.radicale = {
           enable = true;
           settings = {
