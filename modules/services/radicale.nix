@@ -25,7 +25,7 @@
         };
 
         environment.systemPackages = [
-          pkgs.python315Packages.hypercorn
+          pkgs.python314Packages.hypercorn
         ];
 
         services.radicale = {
