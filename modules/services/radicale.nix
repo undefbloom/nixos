@@ -28,7 +28,7 @@
           enable = true;
           settings = {
             server = {
-              type = "hypecorn";
+              type = "hypercorn";
               hosts = [ "0.0.0.0:${toString port}" ];
             };
 
