@@ -10,6 +10,7 @@ let
 
       programs.zsh = {
         enable = true;
+        promptInit = "";
         interactiveShellInit = ''
           hyfetch
         '';
