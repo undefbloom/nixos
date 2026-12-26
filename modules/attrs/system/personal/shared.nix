@@ -2,11 +2,11 @@
 let
   names = [
     "core"
+    "fonts"
     "cli"
     "dev"
     "games"
-    "fonts"
-    "ghostty"
+    "gui-core"
   ];
   mkShared = modules: { imports = map (n: modules.${n}) names; };
 in

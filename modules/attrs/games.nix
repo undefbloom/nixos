@@ -1,11 +1,14 @@
 { self, ... }:
 let
-  names = [
-    "prism-launcher"
-  ];
-  mkGames = modules: { imports = map (n: modules.${n}) names; };
+  shared = [ "prism-launcher" ];
+  nixosOnly = [ "umu-launcher" ];
+  darwinOnly = [ ];
+
+  mkGames = modules: extra: {
+    imports = map (n: modules.${n}) (shared ++ extra);
+  };
 in
 {
-  flake.nixosModules.games = mkGames self.nixosModules;
-  flake.darwinModules.games = mkGames self.darwinModules;
+  flake.nixosModules.games = mkGames self.nixosModules nixosOnly;
+  flake.darwinModules.games = mkGames self.darwinModules darwinOnly;
 }

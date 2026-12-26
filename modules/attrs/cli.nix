@@ -1,6 +1,6 @@
 { self, ... }:
 let
-  names = [
+  shared = [
     "zsh"
     "nvim"
     "git"
@@ -8,9 +8,14 @@ let
     "starship"
     "ripgrep"
   ];
-  mkCli = modules: { imports = map (n: modules.${n}) names; };
+  nixosOnly = [ ];
+  darwinOnly = [ ];
+
+  mkCli = modules: extra: {
+    imports = map (n: modules.${n}) (shared ++ extra);
+  };
 in
 {
-  flake.nixosModules.cli = mkCli self.nixosModules;
-  flake.darwinModules.cli = mkCli self.darwinModules;
+  flake.nixosModules.cli = mkCli self.nixosModules nixosOnly;
+  flake.darwinModules.cli = mkCli self.darwinModules darwinOnly;
 }

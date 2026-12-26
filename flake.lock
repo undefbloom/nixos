@@ -115,6 +115,27 @@
         "type": "github"
       }
     },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "zen-browser",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797319809,
+        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "hydrant": {
       "flake": false,
       "locked": {
@@ -465,7 +486,8 @@
         "sops-nix": "sops-nix",
         "tangled": "tangled",
         "tranquil": "tranquil",
-        "wrappers": "wrappers_2"
+        "wrappers": "wrappers_2",
+        "zen-browser": "zen-browser"
       }
     },
     "rust-analyzer-src": {
@@ -645,6 +667,27 @@
       "original": {
         "owner": "nix-community",
         "repo": "nix-wrapper-modules",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "inputs": {
+        "home-manager": "home-manager",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798224762,
+        "narHash": "sha256-Lwo1QngGoScfLQkmcUl9FvT8jxcRMZJuJV9/oeZAXzY=",
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
+        "rev": "381367fc438b09f7b01c13d70a459e46ccdf4de5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "0xc000022070",
+        "repo": "zen-browser-flake",
         "type": "github"
       }
     }

@@ -1,15 +1,18 @@
 { self, ... }:
 let
-  names = [
+  shared = [
     "direnv"
     "lazygit"
   ];
-  mkCli = modules: {
-    imports = map (n: modules.${n}) names;
+  nixosOnly = [ ];
+  darwinOnly = [ ];
+
+  mkCli = modules: extra: {
+    imports = map (n: modules.${n}) (shared ++ extra);
     my.git.sign = true;
   };
 in
 {
-  flake.nixosModules.dev = mkCli self.nixosModules;
-  flake.darwinModules.dev = mkCli self.darwinModules;
+  flake.nixosModules.dev = mkCli self.nixosModules nixosOnly;
+  flake.darwinModules.dev = mkCli self.darwinModules darwinOnly;
 }
