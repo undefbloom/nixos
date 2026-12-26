@@ -1,5 +1,5 @@
 { self, lib, ... }: {
-  flake.nixosModules.radicale = { config, ... }: {
+  flake.nixosModules.radicale = { config, pkgs, ... }: {
     options.my.radicale = {
       subdomain = lib.mkOption {
         type = lib.types.str;
