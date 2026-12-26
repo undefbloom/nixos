@@ -1,7 +1,7 @@
 { ... }:
 let
   common = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [ maple-mono.NF ];
+    fonts.packages = [ pkgs.maple-mono.NF ];
   };
 in
 {

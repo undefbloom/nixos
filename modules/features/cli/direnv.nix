@@ -1,22 +1,15 @@
-{ inputs, moduleWithSystem, ... }:
-let
-  common = moduleWithSystem (
-    { pkgs, self', ... }: {
-      programs.direnv = {
-        enable = true;
-        package = self'.packages.direnv;
-      };
-    }
-  );
-in
 {
-  perSystem = { pkgs, lib, ... }: {
-    packages.direnv = inputs.wrappers.wrappers.direnv.wrap {
-      inherit pkgs;
+  flake.nixosModules.direnv = {
+    programs.direnv = {
+      enable = true;
       silent = true;
     };
   };
 
-  flake.nixosModules.direnv = common;
-  flake.darwinModules.direnv = common;
+  flake.darwinModules.direnv = {
+    programs.direnv = {
+      enable = true;
+      silent = true;
+    };
+  };
 }
