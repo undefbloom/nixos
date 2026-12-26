@@ -29,7 +29,7 @@
           settings = {
             server = {
               type = "hypecorn";
-              hosts = [ "0.0.0.0:${port}" ];
+              hosts = [ "0.0.0.0:${toString port}" ];
             };
 
             auth = {
