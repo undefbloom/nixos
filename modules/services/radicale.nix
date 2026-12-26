@@ -18,7 +18,7 @@
         port = config.my.radicale.port;
       in
       {
-        sops.secret.radicale-smtp-password.owner = "radicale";
+        sops.secrets.radicale-smtp-password.owner = "radicale";
         sops.secrets.radicale-htpasswd = {
           owner = "radicale";
           restartUnits = [ "radicale.service" ];
