@@ -16,6 +16,7 @@
       tangled-server
       git-mirror
       tome
+      radicale
     ];
   };
 }

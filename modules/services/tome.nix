@@ -27,7 +27,7 @@
           backend = "podman";
           containers.tome = {
             image = "ghcr.io/bndct-devops/tome:latest";
-            ports = [ "127.0.0.1:${toString port}:${toString port}" ];
+            ports = [ "127.0.0.1:${toString port}:8080" ];
             volumes = [
               "/var/lib/tome/data:/data"
               "/mnt/soil/books/library:/books"
