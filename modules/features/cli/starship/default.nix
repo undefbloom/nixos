@@ -3,6 +3,9 @@ let
   common = moduleWithSystem (
     { self', ... }:
     { pkgs, ... }:
+    let
+      starship = "${self'.packages.starship}/bin/starship";
+    in
     {
       environment.systemPackages = [ self'.packages.starship ];
       programs.zsh.interactiveShellInit = ''
