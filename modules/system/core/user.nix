@@ -39,6 +39,7 @@ in
         groups = {
           media.gid = 5001;
           photos.gid = 5002;
+          books.gid = 5003;
         };
 
         users.${config.my.user.name} = {

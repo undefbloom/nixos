@@ -28,8 +28,9 @@
 
     # Setup NFS
     services.nfs.server.exports = ''
-      /tank/media	192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
-      /tank/immich	192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
+      /tank/media   192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
+      /tank/immich  192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
+      /tank/books   192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
     '';
 
     systemd.services.nfs-server = {
@@ -48,6 +49,16 @@
       "directory mask" = "2775";
     };
 
+    services.samba.settings.books = {
+      path = "/tank/books";
+      "valid users" = config.my.user.name;
+      "force user" = config.my.user.name;
+      "force group" = "books";
+      "read only" = "no";
+      "create mask" = "0664";
+      "directory mask" = "2775";
+    };
+
     systemd.services.samba-smbd = {
       after = [ "zfs-mount.service" ];
       requires = [ "zfs-mount.service" ];
@@ -57,6 +68,7 @@
     users.users.${config.my.user.name}.extraGroups = [
       "media"
       "photos"
+      "books"
     ];
   };
 }

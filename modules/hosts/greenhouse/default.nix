@@ -15,6 +15,7 @@
       tranquil-pds
       tangled-server
       git-mirror
+      tome
     ];
   };
 }
