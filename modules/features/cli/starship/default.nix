@@ -1,20 +1,24 @@
+{ moduleWithSystem, inputs, ... }:
 let
-  starshipConfig = ./starship.toml;
+  common = moduleWithSystem (
+    { self', ... }:
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ self'.packages.starship ];
+      programs.zsh.interactiveShellInit = ''
+        eval "$(starship init zsh)"
+      '';
+    }
+  );
 in
 {
-  flake.nixosModules.starship = {
-    programs.starship.enable = true;
-    environment.variables.STARSHIP_CONFIG = "${starshipConfig}";
-  };
-
-  flake.darwinModules.starship = { pkgs, ... }: {
-    environment.systemPackages = [ pkgs.starship ];
-    environment.variables.STARSHIP_CONFIG = "${starshipConfig}";
-    programs.zsh = {
-      enable = true;
-      interactiveShellInit = ''
-        eval "$(${pkgs.starship}/bin/starship init zsh)"
-      '';
+  perSystem = { pkgs, lib, ... }: {
+    packages.starship = inputs.wrappers.wrappers.starship.wrap {
+      inherit pkgs;
+      settings = lib.importTOML ./starship.toml;
     };
   };
+
+  flake.nixosModules.starship = common;
+  flake.darwinModules.starship = common;
 }
