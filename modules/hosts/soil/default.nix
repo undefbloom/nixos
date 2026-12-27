@@ -3,6 +3,7 @@
     modules = with self.nixosModules; [
       soilConfiguration
       system-nas
+      manga-to-tome
     ];
   };
 }
