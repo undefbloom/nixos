@@ -37,6 +37,13 @@
             avifdec -q 90 "$img" "''${img%.avif}.jpg" >/dev/null
             rm "$img"
           done
+
+          info="$tmp/pages/ComicInfo.xml"
+          if [[ -f $info ]]; then
+            sed -i '/<Manga>.*<\/Manga>/d' "$info"
+            sed -i 's|</ComicInfo>|<Manga>YesAndRightToLeft</Manga></ComicInfo>|' "$info"
+          fi
+
           (cd "$tmp/pages" && zip -q -0 -r "$tmp/out.cbz" .)
 
           target="/tank/books/bindery/chapters/$series"
