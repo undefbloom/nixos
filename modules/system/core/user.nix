@@ -40,6 +40,7 @@ in
           media.gid = 5001;
           photos.gid = 5002;
           books.gid = 5003;
+          manga.gid = 5004;
         };
 
         users.${config.my.user.name} = {

@@ -18,6 +18,9 @@
         port = config.my.tome.port;
       in
       {
+        # Add main user to "books" group as well
+        users.users.${config.my.user.name}.extraGroups = [ "books" ];
+
         sops.secrets.tome-secret-key.sopsFile = "${self}/secrets/greenhouse.yaml";
         sops.templates.tome.content = ''
           TOME_SECRET_KEY=${config.sops.placeholder.tome-secret-key}
@@ -35,7 +38,7 @@
             ];
             environment = {
               PUID = "1000";
-              PGID = "5003"; # Books group
+              PGID = "${config.users.groups.books.gid}";
               TOME_PUBLIC_URL = "https://${subdomain}.${domain}";
             };
             environmentFiles = [ config.sops.templates.tome.path ];

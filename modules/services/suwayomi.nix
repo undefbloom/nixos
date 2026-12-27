@@ -17,6 +17,19 @@
         port = config.my.suwayomi.port;
       in
       {
+        users = {
+          users = {
+            suwayomi = {
+              isSystemUser = true;
+              group = "suwayomi";
+              extraGroups = [ "manga" ];
+            };
+
+            # Add main user to "manga" group as well
+            ${config.my.user.name}.extraGroups = [ "manga" ];
+          };
+        };
+
         sops.secrets.suwayomi-password.owner = "suwayomi";
 
         services.suwayomi-server = {
