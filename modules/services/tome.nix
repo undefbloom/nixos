@@ -38,7 +38,7 @@
             ];
             environment = {
               PUID = "1000";
-              PGID = "${config.users.groups.books.gid}";
+              PGID = "${toString config.users.groups.books.gid}";
               TOME_PUBLIC_URL = "https://${subdomain}.${domain}";
             };
             environmentFiles = [ config.sops.templates.tome.path ];
