@@ -31,6 +31,7 @@
       /tank/media   192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
       /tank/immich  192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
       /tank/books   192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
+      /tank/manga   192.168.178.42(rw,sync,no_subtree_check) 100.92.252.12(rw,sync,no_subtree_check)
     '';
 
     systemd.services.nfs-server = {
@@ -44,16 +45,6 @@
       "valid users" = config.my.user.name;
       "force user" = config.my.user.name;
       "force group" = "media";
-      "read only" = "no";
-      "create mask" = "0664";
-      "directory mask" = "2775";
-    };
-
-    services.samba.settings.books = {
-      path = "/tank/books";
-      "valid users" = config.my.user.name;
-      "force user" = config.my.user.name;
-      "force group" = "books";
       "read only" = "no";
       "create mask" = "0664";
       "directory mask" = "2775";
