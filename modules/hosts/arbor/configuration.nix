@@ -20,6 +20,7 @@ in
       weaver = "greenhouse:80";
       dormouse = "greenhouse:80";
       cuckoo = "greenhouse:80";
+      cricket = "greenhouse:80";
     };
 
     my.caddy-edge.onDemand = {

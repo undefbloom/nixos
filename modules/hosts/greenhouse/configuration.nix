@@ -98,6 +98,7 @@
       "knot-rs"
       "podman-tome"
       "radicale"
+      "suwayomi"
     ];
   };
 }

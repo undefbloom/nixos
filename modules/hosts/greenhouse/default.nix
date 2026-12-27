@@ -17,6 +17,7 @@
       git-mirror
       tome
       radicale
+      suwayomi
     ];
   };
 }
