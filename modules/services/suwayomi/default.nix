@@ -37,7 +37,7 @@
 
           # Manually updated to newer package version since nixpkgs is behind
           package = pkgs.suwayomi-server.overrideAttrs (_: rec {
-            version = "2.4.2366";
+            version = "2.4.2373";
             src = pkgs.fetchurl {
               url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${version}/Suwayomi-Server-v${version}.jar";
               hash = "sha256-r5/rIK+dfr6eMHaebG68f8erHERziNQuAoCx2l/ge/0=";
