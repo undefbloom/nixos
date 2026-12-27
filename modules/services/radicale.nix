@@ -75,6 +75,12 @@
               itip_organizer_is_username = true;
               itip_owner_reply_to = true;
             };
+
+            sharing = {
+              type = "csv";
+              collection_by_token = true;
+              permit_create_token = true;
+            };
           };
         };
 
