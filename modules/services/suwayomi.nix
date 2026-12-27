@@ -56,6 +56,11 @@
             basicAuthEnabled = true;
             basicAuthUsername = config.my.user.name;
             basicAuthPasswordFile = config.sops.secrets.suwayomi-password.path;
+
+            downloadConversions."image/avif" = {
+              target = "image/jpeg";
+              compressionLevel = 0.9;
+            };
           };
         };
 
