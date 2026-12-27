@@ -83,6 +83,17 @@
       ];
     };
 
+    fileSystems."/mnt/soil/manga" = {
+      device = "soil:/tank/manga";
+      fsType = "nfs4";
+      options = [
+        "nfsvers=4.2"
+        "_netdev"
+        "x-systemd.automount"
+        "noauto"
+      ];
+    };
+
     # Setup SOPS to point to the actual file
     sops.defaultSopsFile = "${self}/secrets/greenhouse.yaml";
 
