@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.ssh = { pkgs, ... }: {
+  flake.nixosModules.ssh = { pkgs, config, ... }: {
     services.openssh = {
       enable = true;
       openFirewall = true;
@@ -7,7 +7,7 @@
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
-        AllowUsers = [ "lea" ];
+        AllowUsers = [ "${config.my.user.name}" ];
         MaxAuthTries = 3;
         PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
       };

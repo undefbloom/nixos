@@ -1,19 +1,15 @@
-{ self, ... }:
+{ self, lib, ... }:
 let
-  common = { pkgs, ... }: {
-    environment.systemPackages = [
-      self.packages.${pkgs.stdenv.hostPlatform.system}.rebuild
-    ];
-  };
-in
-{
-  perSystem = { pkgs, ... }: {
-    packages.rebuild = pkgs.writeShellApplication {
+  defaultRepo = "https://tangled.org/did:plc:b4bpdmf67tugkzz67h3cdzu6";
+
+  mkRebuild =
+    pkgs: repo:
+    pkgs.writeShellApplication {
       name = "rebuild";
       runtimeInputs = [ pkgs.git ];
       text = ''
         flake="''${FLAKE:-$HOME/.nix}"
-        remote="git+https://tangled.org/did:plc:b4bpdmf67tugkzz67h3cdzu6"
+        remote="git+${repo}"
 
         if [ "$(uname)" = Darwin ]; then
           rebuild_cmd=darwin-rebuild
@@ -56,6 +52,21 @@ in
         fi
       '';
     };
+
+  common = { pkgs, config, ... }: {
+    options.my.nixos-repo = lib.mkOption {
+      type = lib.types.str;
+      default = defaultRepo;
+    };
+
+    config.environment.systemPackages = [
+      (mkRebuild pkgs config.my.nixos-repo)
+    ];
+  };
+in
+{
+  perSystem = { pkgs, ... }: {
+    packages.rebuild = mkRebuild pkgs defaultRepo;
   };
 
   flake.nixosModules.rebuild = common;
