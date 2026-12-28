@@ -18,6 +18,7 @@
       tome
       radicale
       suwayomi
+      beszel-hub
     ];
   };
 }
