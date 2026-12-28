@@ -7,6 +7,7 @@
       edge-forward
       tangled-edge
       gatus
+      beszel-agent
     ];
   };
 }

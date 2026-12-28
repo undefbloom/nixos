@@ -4,6 +4,7 @@
       soilConfiguration
       system-nas
       manga-to-tome
+      beszel-agent
     ];
   };
 }

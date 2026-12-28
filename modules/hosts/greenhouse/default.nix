@@ -19,6 +19,7 @@
       radicale
       suwayomi
       beszel-hub
+      beszel-agent
     ];
   };
 }

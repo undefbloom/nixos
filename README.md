@@ -115,7 +115,7 @@ For the hosts to properly communicate via Tailscale the following needs to be se
 | Host | Tag | Allowed Outgoing Policies |
 | --- | --- | --- |
 | arbor | tag:edge | tag:server:2222, tag:storage:8000, tag:server:80, tag:server:443, tag:server:25565, tag:server:34197 |
-| greenhouse | tag:server | tag:storage:8000, tag:storage:111, tag:storage:2049 |
+| greenhouse | tag:server | tag:storage:8000, tag:storage:111, tag:storage:2049, tag:storage:45876, tag:edge:45876 |
 | soil | tag:storage  | - |
 
 Personal / Admin devices do not have any tags and just use the blanket autotag to access everything
