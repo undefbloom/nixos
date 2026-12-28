@@ -7,6 +7,7 @@ let
     "hyfetch"
     "starship"
     "ripgrep"
+    "yazi"
   ];
   nixosOnly = [ "nixowos" ];
   darwinOnly = [ ];
