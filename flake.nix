@@ -35,6 +35,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Fun
+    nixowos = {
+      url = "github:yunfachi/nixowos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Custom configuration
     nvim = {
       url = "git+https://tangled.org/undefbloom.com/nvim";

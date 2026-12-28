@@ -297,6 +297,26 @@
         "type": "github"
       }
     },
+    "nixowos": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793552284,
+        "narHash": "sha256-rDleIxwOAJYl/YasQY6vM5mkazNBRlyRHdrB/meTY64=",
+        "owner": "yunfachi",
+        "repo": "nixowos",
+        "rev": "3265e570543747a7cd48e1d4d98aaf891cb3a3c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yunfachi",
+        "repo": "nixowos",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798133650,
@@ -480,6 +500,7 @@
         "import-tree": "import-tree",
         "jovian": "jovian",
         "nix-darwin": "nix-darwin",
+        "nixowos": "nixowos",
         "nixpkgs": "nixpkgs",
         "nixpkgs-stable": "nixpkgs-stable",
         "nvim": "nvim",

@@ -8,7 +8,7 @@ let
     "starship"
     "ripgrep"
   ];
-  nixosOnly = [ ];
+  nixosOnly = [ "nixowos" ];
   darwinOnly = [ ];
 
   mkCli = modules: extra: {
