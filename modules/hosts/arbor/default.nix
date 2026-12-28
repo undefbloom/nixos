@@ -6,6 +6,7 @@
       caddy-edge
       edge-forward
       tangled-edge
+      gatus
     ];
   };
 }
