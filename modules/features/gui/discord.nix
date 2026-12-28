@@ -3,7 +3,6 @@ let
   common = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       discord
-      concord-tui
     ];
   };
 in
