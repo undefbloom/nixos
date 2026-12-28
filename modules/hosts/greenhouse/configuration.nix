@@ -110,6 +110,7 @@
       "podman-tome"
       "radicale"
       "suwayomi"
+      "beszel-hub"
     ];
   };
 }

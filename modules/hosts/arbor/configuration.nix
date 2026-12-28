@@ -50,5 +50,10 @@ in
       port = 34197;
       to = "${greenhouse}:34197";
     };
+
+    # Configure backups
+    my.backup.stopServices = [
+      "gatus"
+    ];
   };
 }
