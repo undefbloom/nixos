@@ -21,7 +21,7 @@
         "/System/Applications/Mail.app"
         "/Applications/Visual Studio Code.app"
         "/Applications/Ableton Live 12 Standard.app"
-        "/Applications/Obsidian.app"
+        "${pkgs.obsidian}/Applications/Obsidian.app"
         "/Applications/Steam.app"
         "/Applications/Discord.app"
         "/System/Applications/Music.app"

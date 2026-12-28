@@ -1,6 +1,9 @@
 { self, ... }:
 let
-  shared = [ "prism-launcher" ];
+  shared = [
+    "prism-launcher"
+    "steam"
+  ];
   nixosOnly = [ "umu-launcher" ];
   darwinOnly = [ ];
 
