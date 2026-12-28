@@ -23,7 +23,7 @@
         "/Applications/Ableton Live 12 Standard.app"
         "${pkgs.obsidian}/Applications/Obsidian.app"
         "/Applications/Steam.app"
-        "/Applications/Discord.app"
+        "${pkgs.discord}/Applications/Discord.app"
         "/System/Applications/Music.app"
       ];
       loginwindow.GuestEnabled = false;

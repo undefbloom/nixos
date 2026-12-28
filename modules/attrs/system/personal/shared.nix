@@ -7,6 +7,8 @@ let
     "dev"
     "games"
     "gui-core"
+    "gui-comms"
+    "gui-music"
     "obsidian"
   ];
   mkShared = modules: { imports = map (n: modules.${n}) names; };
