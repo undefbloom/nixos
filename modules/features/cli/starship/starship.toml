@@ -3,29 +3,20 @@
 # Reference: https://starship.rs/config/
 
 "$schema" = "https://starship.rs/config-schema.json"
-format = "[[](#26233a)$os[$username](bold #c4a7e7 bg:#26233a)$hostname[ ](#26233a)](bg:#26233a)$directory$git_branch$git_status$fill[$c$elixir$elm$golang$haskell$java$julia$nodejs$nim$rust$kotlin$scala$python]()$conda$nix_shell$time\n  [>](fg:#c4a7e7) "
-
-[palettes.rose-pine]
-overlay = "#26233a"
-love = "#eb6f92"
-gold = "#f6c177"
-rose = "#ebbcba"
-pine = "#31748f"
-foam = "#9ccfd8"
-iris = "#c4a7e7"
+format = "[[](black)$os[$username](bold purple bg:black)$hostname[ ](black)](bg:black)$directory$git_branch$git_status$fill[$c$elixir$elm$golang$haskell$java$julia$nodejs$nim$rust$kotlin$scala$python]()$conda$nix_shell$time\n  [>](fg:purple) "
 
 [c]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [conda]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$environment ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$environment ]($style)[](fg:black)"
 
 [directory]
-format = "[](fg:#26233a)[ $path ]($style)[](fg:#26233a) "
-style = "bg:#26233a fg:#31748f"
+format = "[](fg:black)[ $path ]($style)[](fg:black) "
+style = "bg:black fg:#31748f"
 truncation_symbol = "…/"
 read_only = ""
 
@@ -37,86 +28,86 @@ Pictures = " "
 Coding = ""
 
 [elixir]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [elm]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [fill]
-style = "fg:#26233a"
+style = "fg:black"
 
 [git_branch]
-format = "[](fg:#26233a)[ $symbol $branch ]($style)[](fg:#26233a) "
-style = "bg:#26233a fg:#9ccfd8"
+format = "[](fg:black)[ $symbol $branch ]($style)[](fg:black) "
+style = "bg:black fg:blue"
 symbol = ""
 
 [git_status]
-style = "bg:#26233a fg:#eb6f92"
-format = "[](fg:#26233a)([($all_status )$ahead_behind]($style))[](fg:#26233a) "
-up_to_date = "[ ✓ ](bg:#26233a fg:#c4a7e7)"
-untracked = "[?$count](bg:#26233a fg:#f6c177)"
-stashed = "[\\$](bg:#26233a fg:#c4a7e7)"
-modified = "[!$count](bg:#26233a fg:#f6c177)"
-renamed = "[»$count](bg:#26233a fg:#c4a7e7)"
+style = "bg:black fg:red"
+format = "[](fg:black)([($all_status )$ahead_behind]($style))[](fg:black) "
+up_to_date = "[ ✓ ](bg:black fg:purple)"
+untracked = "[?$count](bg:black fg:yellow)"
+stashed = "[\\$](bg:black fg:purple)"
+modified = "[!$count](bg:black fg:yellow)"
+renamed = "[»$count](bg:black fg:purple)"
 deleted = "[✘$count](style)"
-staged = "[+$count](bg:#26233a fg:#f6c177)"
-ahead = "[⇡$count](bg:#26233a fg:#9ccfd8)"
-diverged = "⇕[\\[](bg:#26233a fg:#c4a7e7)[⇡$ahead_count](bg:#26233a fg:#9ccfd8)[⇣$behind_count](bg:#26233a fg:#ebbcba)[\\]](bg:#26233a fg:#c4a7e7)"
-behind = "[⇣$count](bg:#26233a fg:#ebbcba)"
+staged = "[+$count](bg:black fg:yellow)"
+ahead = "[⇡$count](bg:black fg:blue)"
+diverged = "⇕[\\[](bg:black fg:purple)[⇡$ahead_count](bg:black fg:blue)[⇣$behind_count](bg:black fg:cyan)[\\]](bg:black fg:purple)"
+behind = "[⇣$count](bg:black fg:cyan)"
 
 [golang]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [haskell]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [hostname]
 ssh_only = false
 format = "[@$hostname$ssh_symbol ]($style)"
-style = "#c4a7e7 bg:#26233a"
+style = "purple bg:black"
 ssh_symbol = " "
 
 [java]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [julia]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [kotlin]
 symbol = " "
-format = " [ ](#26233a)[ $symbol($version) ]($style)[ ](#26233a)"
-style = "bold #31748f bg:#26233a"
+format = " [ ](black)[ $symbol($version) ]($style)[ ](black)"
+style = "bold #31748f bg:black"
 
 [nim]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = "󰆥 "
 
 [nix_shell]
-style = "bold #31748f bg:#26233a"
+style = "bold #31748f bg:black"
 symbol = " "
-format = " [](#26233a)[$symbol$state( \\($name\\))]($style)[ ](#26233a)"
+format = " [](black)[$symbol$state( \\($name\\))]($style)[ ](black)"
 
 [nodejs]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = "󰎙 "
 
 [os]
 disabled = false
-style = "bold #c4a7e7 bg:#26233a"
+style = "bold purple bg:black"
 format = " [$symbol]($style)"
 
 [os.symbols]
@@ -162,29 +153,29 @@ Windows = " "
 Zorin = " "
 
 [python]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [rust]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [scala]
-style = "bg:#26233a fg:#31748f"
-format = " [](fg:#26233a)[ $symbol$version ]($style)[](fg:#26233a)"
+style = "bg:black fg:#31748f"
+format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [time]
 disabled = false
-format = " [](fg:#26233a)[ $time 󰴈 ]($style)[](fg:#26233a)"
-style = "bg:#26233a fg:#ebbcba"
+format = " [](fg:black)[ $time 󰴈 ]($style)[](fg:black)"
+style = "bg:black fg:cyan"
 time_format = "%I:%M%P"
 use_12hr = true
 
 [username]
 format = "$user"
 show_always = true
-style_root = "bold #eb6f92 bg:#26233a"
-style_user = "bold #c4a7e7 bg:#26233a"
+style_root = "bold red bg:black"
+style_user = "bold purple bg:black"

@@ -22,7 +22,10 @@ in
         mode = "rgb";
         auto_detect_light_dark = true;
         light_dark = "light";
-        lightness = 0.4;
+        lightness_per_theme = {
+          light = 0.85;
+          dark = 0.6;
+        };
         color_align = {
           mode = "horizontal";
         };
