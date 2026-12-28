@@ -20,6 +20,7 @@
       suwayomi
       beszel-hub
       beszel-agent
+      homepage
     ];
   };
 }
