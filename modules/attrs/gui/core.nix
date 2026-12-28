@@ -1,14 +1,17 @@
 { self, ... }:
 let
-  shared = [ "ghostty" ];
+  shared = [
+    "ghostty"
+    "vscode"
+  ];
   nixosOnly = [ "zen-browser" ];
   darwinOnly = [ ];
 
-  mkGames = modules: extra: {
+  mkGuiCore = modules: extra: {
     imports = map (n: modules.${n}) (shared ++ extra);
   };
 in
 {
-  flake.nixosModules.gui-core = mkGames self.nixosModules nixosOnly;
-  flake.darwinModules.gui-core = mkGames self.darwinModules darwinOnly;
+  flake.nixosModules.gui-core = mkGuiCore self.nixosModules nixosOnly;
+  flake.darwinModules.gui-core = mkGuiCore self.darwinModules darwinOnly;
 }

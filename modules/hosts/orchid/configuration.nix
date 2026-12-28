@@ -4,6 +4,7 @@
     homebrew = {
       enable = true;
       enableZshIntegration = true;
+      onActivation.cleanup = "zap";
     };
 
     my.user.name = "tim";
