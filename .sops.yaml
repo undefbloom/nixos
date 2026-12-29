@@ -12,7 +12,7 @@ creation_rules:
       - age: [ *orchid, *dahlia-win, *sapling, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets[\\/]backup\.yaml$
     key_groups:
-      - age: [ *orchid, *dahlia-win, *sapling, *soil, *greenhouse, *arbor, *moonflower ]
+      - age: [ *orchid, *dahlia-win, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets[\\/]soil\.yaml$
     key_groups:
       - age: [ *orchid, *dahlia-win, *soil ]
