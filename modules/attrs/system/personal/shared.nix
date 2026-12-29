@@ -7,7 +7,6 @@ let
     "dev"
     "games"
     "gui-core"
-    "gui-comms"
     "gui-music"
     "obsidian"
   ];
