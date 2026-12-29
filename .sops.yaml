@@ -1,6 +1,7 @@
 keys:
   - &orchid age14qj6kmgmt7x2fjr953azpnrksanl8pezjs8gf8e0frw8tu7lj4vq4v72mq
-  - &dahlia age13uc980qergusaqvlvhfnr3jt8ldl3du939fcrcu54rd4x8n0l9ls95w0ru
+  - &dahlia-win age13uc980qergusaqvlvhfnr3jt8ldl3du939fcrcu54rd4x8n0l9ls95w0ru
+  - &sapling age1um5gk3rq29mff49j06c3xwjkkagp2nrvtgvrayw9ueyzza5suecqfdsajv
   - &soil age14d8g8c9p8x7y3gzprwwdunaqyqc0l6sz9w8jlqhjfa7elqad5q9s8m3268
   - &greenhouse age168jwhnklszagjnfzzw2ufza2ycw8se9sl9e3907mrkkcv9ewmsusktdrcu
   - &arbor age1eatysa7yg88ul6es3c779krr50lzwwlgys7y9pwx68pketqw3afsz8z6js 
@@ -8,13 +9,13 @@ keys:
 creation_rules:
   - path_regex: secrets[\\/]user\.yaml$
     key_groups:
-      - age: [ *orchid, *dahlia, *soil, *greenhouse, *arbor, *moonflower ]
+      - age: [ *orchid, *dahlia-win, *sapling, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets[\\/]backup\.yaml$
     key_groups:
-      - age: [ *orchid, *dahlia, *soil, *greenhouse, *arbor, *moonflower ]
+      - age: [ *orchid, *dahlia-win, *sapling, *soil, *greenhouse, *arbor, *moonflower ]
   - path_regex: secrets[\\/]soil\.yaml$
     key_groups:
-      - age: [ *orchid, *dahlia, *soil ]
+      - age: [ *orchid, *dahlia-win, *soil ]
   - path_regex: secrets[\\/]greenhouse\.yaml$
     key_groups:
-      - age: [ *orchid, *dahlia, *greenhouse ]
+      - age: [ *orchid, *dahlia-win, *greenhouse ]
