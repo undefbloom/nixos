@@ -79,8 +79,9 @@ sops updatekeys
 ### 3. Build
 Run the following commands to build the flake on the new host, replace `host` with the desired host module's name
 ```sh
-sudo nixos-rebuild boot --refresh --flake "git+https://tangled.org/did:plc:b4bpdmf67tugkzz67h3cdzu6#<host>"
-sudo reboot
+sudo nix-shell --extra-experimental-features "nix-command flakes" -p git
+nixos-rebuild boot --refresh --flake "git+https://tangled.org/did:plc:b4bpdmf67tugkzz67h3cdzu6#<host>"
+reboot
 ```
 If it fails to boot, choose a previous generation in the boot menu
 
