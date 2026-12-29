@@ -3,7 +3,7 @@
     modules = with self.nixosModules; [
       saplingConfiguration
       system-personal-nixos
-      hyprland
+      mango
     ];
   };
 }

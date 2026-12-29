@@ -3,6 +3,7 @@
     modules = with self.nixosModules; [
       moonflowerConfiguration
       system-personal-nixos
+      plasma
       gui-comms
       steamdeck
     ];

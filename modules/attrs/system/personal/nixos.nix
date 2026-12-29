@@ -3,6 +3,5 @@
     system-personal-shared
     bootloader-systemd
     networkmanager
-    plasma
   ];
 }
