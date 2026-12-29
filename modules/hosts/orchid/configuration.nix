@@ -12,6 +12,7 @@
     networking.hostName = "orchid";
     networking.localHostName = "orchid";
     networking.computerName = "Orchid";
+    environment.variables.HOST_ICON = "";
 
     system.defaults = {
       dock.persistent-apps = [

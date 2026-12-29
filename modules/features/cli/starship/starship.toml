@@ -3,20 +3,20 @@
 # Reference: https://starship.rs/config/
 
 "$schema" = "https://starship.rs/config-schema.json"
-format = "[[](black)$os[$username](bold purple bg:black)$hostname[ ](black)](bg:black)$directory$git_branch$git_status$fill[$c$elixir$elm$golang$haskell$java$julia$nodejs$nim$rust$kotlin$scala$python]()$conda$nix_shell$time\n  [>](fg:purple) "
+format = "[[](black)${env_var.HOST_ICON}[$username](bold purple bg:black)$hostname[ ](black)](bg:black)$directory$git_branch$git_status$fill[$c$elixir$elm$golang$haskell$java$julia$nodejs$nim$rust$kotlin$scala$python]()$conda$nix_shell$time\n  [>](fg:purple) "
 
 [c]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [conda]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$environment ]($style)[](fg:black)"
 
 [directory]
 format = "[](fg:black)[ $path ]($style)[](fg:black) "
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 truncation_symbol = "…/"
 read_only = ""
 
@@ -28,12 +28,12 @@ Pictures = " "
 Coding = ""
 
 [elixir]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [elm]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
@@ -60,12 +60,12 @@ diverged = "⇕[\\[](bg:black fg:purple)[⇡$ahead_count](bg:black fg:blue)[⇣$
 behind = "[⇣$count](bg:black fg:cyan)"
 
 [golang]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [haskell]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
@@ -76,94 +76,52 @@ style = "purple bg:black"
 ssh_symbol = " "
 
 [java]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [julia]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [kotlin]
 symbol = " "
 format = " [ ](black)[ $symbol($version) ]($style)[ ](black)"
-style = "bold #31748f bg:black"
+style = "bold green bg:black"
 
 [nim]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = "󰆥 "
 
 [nix_shell]
-style = "bold #31748f bg:black"
+style = "bold green bg:black"
 symbol = " "
 format = " [](black)[$symbol$state( \\($name\\))]($style)[ ](black)"
 
 [nodejs]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = "󰎙 "
 
-[os]
-disabled = false
+[env_var.HOST_ICON]
+default = ""
 style = "bold purple bg:black"
-format = " [$symbol]($style)"
-
-[os.symbols]
-AlmaLinux = " "
-Alpine = " "
-Amazon = " "
-Android = " "
-Arch = " "
-Artix = " "
-Bazzite = " "
-CachyOS = " "
-CentOS = " "
-Debian = " "
-Elementary = " "
-EndeavourOS = " "
-Fedora = " "
-FreeBSD = " "
-Garuda = " "
-Gentoo = " "
-Illumos = " "
-Ios = "󰀷 "
-Kali = " "
-KDENeon = " "
-Linux = " "
-Macos = " "
-Manjaro = "󱘊 "
-Mint = "󰣭 "
-NixOS = " "
-Nobara = " "
-OpenBSD = " "
-openSUSE = " "
-Pop = " "
-Raspbian = " "
-Redhat = " "
-RedHatEnterprise = " "
-RockyLinux = " "
-Solus = " "
-SUSE = " "
-Ubuntu = " "
-Unknown = " "
-Void = " "
-Windows = " "
-Zorin = " "
+format = "[$env_value]($style) "
 
 [python]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [rust]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 
 [scala]
-style = "bg:black fg:#31748f"
+style = "bg:black fg:green"
 format = " [](fg:black)[ $symbol$version ]($style)[](fg:black)"
 symbol = " "
 

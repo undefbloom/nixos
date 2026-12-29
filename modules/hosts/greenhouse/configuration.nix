@@ -109,7 +109,7 @@
       "knot-rs"
       "podman-tome"
       "radicale"
-      "suwayomi"
+      "suwayomi-server"
       "beszel-hub"
     ];
   };
