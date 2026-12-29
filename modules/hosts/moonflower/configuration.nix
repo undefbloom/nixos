@@ -3,6 +3,7 @@
     imports = [ ./_hardware-configuration.nix ];
 
     networking.hostName = "moonflower";
+    environment.variables.HOST_ICON = "";
 
     # Steamdeck options
     my.steamdeck.desktopSession = "plasma";
