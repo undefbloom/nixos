@@ -18,6 +18,7 @@ in
       magpie = "greenhouse:80";
       snail = "greenhouse:80";
       weaver = "greenhouse:80";
+      spindle = "greenhouse:80";
       dormouse = "greenhouse:80";
       cuckoo = "greenhouse:80";
       cricket = "greenhouse:80";
