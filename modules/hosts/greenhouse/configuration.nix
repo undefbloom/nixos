@@ -11,7 +11,7 @@
     ];
 
     # Setup Tangled Knot
-    my.tangled.admin-dids = [ "did:plc:7v6wpxtgnwe3bsikcuoczgpi" ];
+    my.tangled.spindle.owner-did = "did:plc:7v6wpxtgnwe3bsikcuoczgpi";
 
     # Setup git mirroring
     my.git-mirror.repos = {

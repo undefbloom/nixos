@@ -13,7 +13,8 @@
       factorio-server
       immich
       tranquil-pds
-      tangled-server
+      tangled-knot
+      tangled-spindle
       git-mirror
       tome
       radicale
