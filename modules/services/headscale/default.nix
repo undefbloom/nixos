@@ -1,17 +1,22 @@
 { lib, ... }: {
   flake.nixosModules.headscale = { config, ... }: {
-    options.my.headscale = {
-      subdomain = lib.mkOption {
-        type = lib.types.str;
-        default = "ant";
-      };
-      port = lib.mkOption {
-        type = lib.types.port;
-        default = 8080;
-      };
-      withWebUi = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
+    options.my = {
+      headscale = {
+        subdomain = lib.mkOption {
+          type = lib.types.str;
+          default = "ant";
+        };
+        port = lib.mkOption {
+          type = lib.types.port;
+          default = 8080;
+        };
+
+        headplane = {
+          port = lib.mkOption {
+            type = lib.types.port;
+            default = 3000;
+          };
+        };
       };
     };
 
@@ -20,7 +25,7 @@
         subdomain = config.my.headscale.subdomain;
         domain = config.my.domain;
         port = config.my.headscale.port;
-        withWebUi = config.my.headscale.withWebUi;
+        headplane-port = config.my.headplane.port;
       in
       {
         services.headscale = {
@@ -47,7 +52,8 @@
           settings = {
             server = {
               host = "127.0.0.1";
-              port = 3000;
+              base_url = "https://${subdomain}.${domain}";
+              port = headplane-port;
               cookie_secret_path = config.sops.secrets.headplane-cookie.path;
             };
             headscale = {
@@ -57,7 +63,14 @@
           };
         };
 
-        my.caddy-edge.proxies.${subdomain} = "127.0.0.1:${toString port}";
+        services.caddy.virtualHosts."${subdomain}.${domain}".extraConfig = ''
+          handle /admin* {
+            reverse_proxy 127.0.0.1:${toString headplane-port}
+          }
+          handle {
+            reverse_proxy 127.0.0.1:${toString port}
+          }
+        '';
       };
   };
 }
