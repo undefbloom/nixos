@@ -59,6 +59,8 @@ in
     # Configure backups
     my.backup.stopServices = [
       "gatus"
+      "headscale"
+      "headplane"
     ];
   };
 }

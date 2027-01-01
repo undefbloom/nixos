@@ -53,6 +53,8 @@
 
         services.headplane = {
           enable = true;
+          integration.agent.enable = true;
+
           settings = {
             server = {
               host = "127.0.0.1";
