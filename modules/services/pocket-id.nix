@@ -5,7 +5,7 @@
       options.my.pocket-id = {
         subdomain = lib.mkOption {
           type = lib.types.str;
-          default = "sprite";
+          default = "spirit";
         };
         port = lib.mkOption {
           type = lib.types.port;
