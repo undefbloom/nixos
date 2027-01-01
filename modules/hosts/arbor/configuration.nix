@@ -16,6 +16,7 @@ in
     my.caddy.acmeEmail = "lea@anhalt.me";
 
     my.caddy-edge.proxies = {
+      pollen = "greenhouse:80";
       firefly = "greenhouse:80";
       owl = "greenhouse:80";
       magpie = "greenhouse:80";

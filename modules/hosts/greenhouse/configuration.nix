@@ -101,11 +101,9 @@
     my.caddy.acmeEmail = "lea@anhalt.me";
 
     # Host Avatar
-    services.caddy.virtualHosts.${config.my.domain}.extraConfig = ''
-      handle /avatar.jpg {
-        root * ${../../../res/assets}
-        file_server
-      }
+    services.caddy.virtualHosts."pollen.${config.my.domain}".extraConfig = ''
+      root * ${../../../res/assets}
+      file_server
     '';
 
     # Configure backups
