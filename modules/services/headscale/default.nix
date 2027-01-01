@@ -10,12 +10,12 @@
           type = lib.types.port;
           default = 8080;
         };
+      };
 
-        headplane = {
-          port = lib.mkOption {
-            type = lib.types.port;
-            default = 3000;
-          };
+      headplane = {
+        port = lib.mkOption {
+          type = lib.types.port;
+          default = 3000;
         };
       };
     };
