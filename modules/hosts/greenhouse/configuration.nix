@@ -101,7 +101,7 @@
     my.caddy.acmeEmail = "lea@anhalt.me";
 
     # Host Avatar
-    services.caddy.virtualHosts."pollen.${config.my.domain}".extraConfig = ''
+    services.caddy.virtualHosts."http://pollen.${config.my.domain}".extraConfig = ''
       root * ${../../../res/assets}
       file_server
     '';
