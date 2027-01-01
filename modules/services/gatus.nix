@@ -28,6 +28,18 @@
             };
             endpoints = [
               {
+                name = "Ant (Headscale)";
+                url = "https://ant.undefbloom.com";
+                interval = "2m";
+                conditions = [ "[STATUS] == 200" ];
+              }
+              {
+                name = "Spirit (Pocket ID)";
+                url = "https://spirit.undefbloom.com";
+                interval = "2m";
+                conditions = [ "[STATUS] == 200" ];
+              }
+              {
                 name = "Firefly (Jellyfin)";
                 url = "https://firefly.undefbloom.com";
                 interval = "2m";
@@ -54,6 +66,12 @@
               {
                 name = "Weaver (Tangled Knot)";
                 url = "https://weaver.undefbloom.com";
+                interval = "2m";
+                conditions = [ "[STATUS] == 200" ];
+              }
+              {
+                name = "Silkworm (Tangled Spindle)";
+                url = "https://silkworm.undefbloom.com";
                 interval = "2m";
                 conditions = [ "[STATUS] == 200" ];
               }
