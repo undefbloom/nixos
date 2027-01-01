@@ -26,6 +26,7 @@ in
       dormouse = "greenhouse:80";
       cuckoo = "greenhouse:80";
       cricket = "greenhouse:80";
+      sprite = "greenhouse:80";
     };
 
     my.caddy-edge.onDemand = {

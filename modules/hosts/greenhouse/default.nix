@@ -21,6 +21,7 @@
       suwayomi
       beszel-hub
       beszel-agent
+      pocket-id
     ];
   };
 }
