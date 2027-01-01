@@ -19,3 +19,6 @@ creation_rules:
   - path_regex: secrets[\\/]greenhouse\.yaml$
     key_groups:
       - age: [ *orchid, *dahlia-win, *greenhouse ]
+  - path_regex: secrets[\\/]arbor\.yaml$
+    key_groups:
+      - age: [ *orchid, *dahlia-win, *arbor ]

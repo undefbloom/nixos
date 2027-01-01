@@ -8,6 +8,7 @@
       tangled-edge
       gatus
       beszel-agent
+      headscale
     ];
   };
 }

@@ -1,0 +1,268 @@
+{
+    // Declare static groups of users. Use autogroups for all users or users with a specific role.
+    // "groups": {
+    //   "group:example": ["alice@example.com", "bob@example.com"],
+    // },
+    
+    // Define the tags which can be applied to devices and by which users.
+    "tagOwners": {
+        "tag:edge": [
+            "autogroup:admin"
+        ],
+        "tag:server": [
+            "autogroup:admin"
+        ],
+        "tag:storage": [
+            "autogroup:admin"
+        ],
+    },
+    // Define access control lists for users, groups, autogroups, tags,
+    // Tailscale IP addresses, and subnet ranges.
+    "acls": [],
+
+    // Define postures that will be applied to all rules without any specific
+    // srcPosture definition.
+    // "defaultSrcPosture": [
+    //      "posture:anyMac",
+    // ],
+
+    // Define device posture rules requiring devices to meet
+    // certain criteria to access parts of your system.
+    // "postures": {
+    //      // Require devices running macOS, a stable Tailscale
+    //      // version and auto update enabled for Tailscale.
+    //  "posture:autoUpdateMac": [
+    //      "node:os == 'macos'",
+    //      "node:tsReleaseTrack == 'stable'",
+    //      "node:tsAutoUpdate",
+    //  ],
+    //      // Require devices running macOS and a stable
+    //      // Tailscale version.
+    //  "posture:anyMac": [
+    //      "node:os == 'macos'",
+    //      "node:tsReleaseTrack == 'stable'",
+    //  ],
+    // },
+
+    // Define users and devices that can use Tailscale SSH.
+    "ssh": [
+        // Allow all users to SSH into their own devices in check mode.
+        // Comment this section out if you want to define specific restrictions.
+        {
+            "action": "check",
+            "src": [
+                "autogroup:member"
+            ],
+            "dst": [
+                "autogroup:self"
+            ],
+            "users": [
+                "autogroup:nonroot",
+                "root"
+            ],
+        },
+    ],
+
+    "nodeAttrs": [
+        {
+            // Funnel policy, which lets tailnet members control Funnel
+            // for their own devices.
+            // Learn more at https://tailscale.com/kb/1223/tailscale-funnel/
+            "target": [
+                "autogroup:member"
+            ],
+            "attr": [
+                "funnel"
+            ],
+        },
+    ],
+
+    // Test access rules every time they're saved.
+    "tests": [
+        // Make sure that the edge only has access to the server
+        {
+            "src": "tag:edge",
+            "accept": [
+                "tag:server:80",
+                "tag:server:443",
+                "tag:server:25565",
+                "tag:server:2222",
+                "tag:storage:8000",
+                "tag:server:34197",
+            ],
+            "deny": [
+                "tag:server:22",
+                "tag:storage:2049",
+                "tag:storage:80",
+                "tag:storage:443",
+                "tag:storage:111",
+                "tag:storage:22",
+            ],
+            "proto": "tcp",
+        },
+        // Make sure that server can only access storage
+        {
+            "src": "tag:server",
+            "accept": [
+                "tag:storage:111",
+                "tag:storage:2049",
+                "tag:storage:8000",
+                "tag:storage:45876",
+                "tag:edge:45876",
+            ],
+            "deny": [
+                "tag:storage:22",
+                "tag:edge:22",
+                "tag:edge:80",
+                "tag:edge:443",
+            ],
+            "proto": "tcp",
+        },
+    ],
+
+    "grants": [
+        // Git SSH
+        {
+            "src": [
+                "tag:edge"
+            ],
+            "dst": [
+                "tag:server"
+            ],
+            "ip": [
+                "2222"
+            ],
+        },
+        // Backup
+        {
+            "src": [
+                "tag:edge"
+            ],
+            "dst": [
+                "tag:storage"
+            ],
+            "ip": [
+                "8000"
+            ],
+        },
+        // Backup
+        {
+            "src": [
+                "tag:server"
+            ],
+            "dst": [
+                "tag:storage"
+            ],
+            "ip": [
+                "8000"
+            ],
+        },
+        // Factorio
+        {
+            "src": [
+                "tag:edge"
+            ],
+            "dst": [
+                "tag:server"
+            ],
+            "ip": [
+                "34197"
+            ],
+        },
+        // HTTP Forward
+        {
+            "src": [
+                "tag:edge"
+            ],
+            "dst": [
+                "tag:server"
+            ],
+            "ip": [
+                "80"
+            ],
+        },
+        // HTTPS Forward
+        {
+            "src": [
+                "tag:edge"
+            ],
+            "dst": [
+                "tag:server"
+            ],
+            "ip": [
+                "443"
+            ],
+        },
+        // Minecraft
+        {
+            "src": [
+                "tag:edge"
+            ],
+            "dst": [
+                "tag:server"
+            ],
+            "ip": [
+                "25565"
+            ],
+        },
+        {
+            "src": [
+                "autogroup:member"
+            ],
+            "dst": [
+                "*"
+            ],
+            "ip": [
+                "*"
+            ],
+        },
+        // NFS
+        {
+            "src": [
+                "tag:server"
+            ],
+            "dst": [
+                "tag:storage"
+            ],
+            "ip": [
+                "111"
+            ],
+        },
+        // NFS
+        {
+            "src": [
+                "tag:server"
+            ],
+            "dst": [
+                "tag:storage"
+            ],
+            "ip": [
+                "2049"
+            ],
+        },
+        // Beszel (Monitoring)
+        {
+            "src": [
+                "tag:server"
+            ],
+            "dst": [
+                "tag:edge"
+            ],
+            "ip": [
+                "45876"
+            ],
+        },
+        // Beszel (Monitoring)
+        {
+            "src": [
+                "tag:server"
+            ],
+            "dst": [
+                "tag:storage"
+            ],
+            "ip": [
+                "45876"
+            ],
+        },
+    ],
+}
