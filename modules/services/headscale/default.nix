@@ -45,7 +45,11 @@
           };
         };
 
-        sops.secrets.headplane-cookie = { };
+        sops.secrets.headplane-cookie = {
+          owner = config.services.headscale.user;
+          group = config.services.headscale.group;
+          restartUnits = [ "headplane.service" ];
+        };
 
         services.headplane = {
           enable = true;
