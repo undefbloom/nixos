@@ -100,6 +100,14 @@
     # Configure Caddy
     my.caddy.acmeEmail = "lea@anhalt.me";
 
+    # Host Avatar
+    services.caddy.virtualHosts.${config.my.domain}.extraConfig = ''
+      handle /avatar.png {
+        root * ${../../../res/assets}
+        file_server
+      }
+    '';
+
     # Configure backups
     my.backup.stopServices = [
       "jellyfin"
