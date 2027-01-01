@@ -53,9 +53,10 @@
 
         services.headplane = {
           enable = true;
-          integration.agent.enable = true;
 
           settings = {
+            integrations.agent.enable = true;
+
             server = {
               host = "127.0.0.1";
               base_url = "https://${subdomain}.${domain}";
