@@ -43,7 +43,7 @@
           database.createLocally = true;
           settings = {
             server.hostname = "${subdomain}.${domain}";
-            
+
             email = {
               from_address = "${email-address-name}@${subdomain}.${domain}";
               from_name = email-display-name;

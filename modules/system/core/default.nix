@@ -5,6 +5,7 @@
       locale
       nix
       ssh
+      sudo
       firewall
       sops
       rebuild
@@ -18,6 +19,7 @@
       user
       nix
       sops
+      sudo
       rebuild
     ];
 
