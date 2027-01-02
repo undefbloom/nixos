@@ -67,7 +67,7 @@
             headscale = {
               url = "http://127.0.0.1:${toString port}";
               config_path = config.services.headscale.configFile;
-              headscale.api_key_path = config.sops.secrets.headplane-api-key.path;
+              api_key_path = config.sops.secrets.headplane-api-key.path;
             };
 
             oidc = {
