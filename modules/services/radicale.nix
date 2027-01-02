@@ -70,7 +70,7 @@
               smtp_security = "starttls";
               smtp_username = "resend";
               smtp_password_file = config.sops.secrets.radicale-smtp-password.path;
-              from_email = "calendar@${subdomain}.undefbloom.com";
+              from_email = "noreply-{subdomain}@$undefbloom.com";
               itip_enabled = true;
               itip_organizer_is_username = true;
               itip_owner_reply_to = true;
