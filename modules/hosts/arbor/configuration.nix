@@ -31,8 +31,8 @@ in
     };
 
     services.caddy.virtualHosts."mole.undefbloom.com".extraConfig = ''
-      respond /_/* 403
       respond /api/collections/_superusers/* 403
+      respond /api/collections/pbc_3142635823/* 403
     '';
 
     my.caddy-edge.onDemand = {
