@@ -29,13 +29,14 @@
         sops.secrets.tranquil-pds-dpop-secret = { };
         sops.secrets.tranquil-pds-master-key = { };
         sops.secrets.tranquil-pds-discord-bot-token = { };
-        sops.secrets.tranquil-pds-sso-env.restartUnits = [ "tranquil-pds.service" ];
+        sops.secrets.tranquil-pds-sso-client-secret.restartUnits = [ "tranquil-pds.service" ];
 
         sops.templates.tranquil-pds.content = ''
           JWT_SECRET="${config.sops.placeholder.tranquil-pds-jwt-secret}"
           DPOP_SECRET="${config.sops.placeholder.tranquil-pds-dpop-secret}"
           MASTER_KEY="${config.sops.placeholder.tranquil-pds-master-key}"
           DISCORD_BOT_TOKEN=${config.sops.placeholder.tranquil-pds-discord-bot-token}
+          SSO_OIDC_CLIENT_SECRET=${config.sops.placeholder.tranquil-pds-sso-client-secret}
         '';
 
         services.tranquil-pds = {
