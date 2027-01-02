@@ -27,7 +27,13 @@ in
       cuckoo = "greenhouse:80";
       cricket = "greenhouse:80";
       spirit = "greenhouse:80";
+      mole = "greenhouse:80";
     };
+
+    services.caddy.virtualHosts."mole.undefbloom.com".extraConfig = ''
+      respond /_/* 403
+      respond /api/collections/_superusers/* 403
+    '';
 
     my.caddy-edge.onDemand = {
       ask = "https://snail.undefbloom.com/.well-known/caddy/ask";

@@ -22,12 +22,13 @@
         services.beszel.hub = {
           enable = true;
           port = port;
-          environment.APP_URL = "https://${subdomain}.internal.${domain}";
+          environment = {
+            APP_URL = "https://${subdomain}.${domain}";
+            DISABLE_PASSWORD_AUTH = "true";
+          };
         };
-        my.proxy.${subdomain} = {
-          port = port;
-          public = false;
-        };
+
+        my.proxy.${subdomain} = port;
       };
   };
 }
