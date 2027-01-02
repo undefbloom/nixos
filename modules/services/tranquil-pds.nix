@@ -29,6 +29,7 @@
         sops.secrets.tranquil-pds-dpop-secret = { };
         sops.secrets.tranquil-pds-master-key = { };
         sops.secrets.tranquil-pds-discord-bot-token = { };
+        sops.secrets.tranquil-pds-sso-env.restartUnits = [ "tranquil-pds.service" ];
 
         sops.templates.tranquil-pds.content = ''
           JWT_SECRET="${config.sops.placeholder.tranquil-pds-jwt-secret}"
@@ -42,9 +43,17 @@
           database.createLocally = true;
           settings = {
             server.hostname = "${subdomain}.${domain}";
+            
             email = {
               from_address = "${email-address-name}@${subdomain}.${domain}";
               from_name = email-display-name;
+            };
+
+            sso.oidc = {
+              enabled = true;
+              client_id = "3ccf588a-5fe4-4277-90a3-8f7730380c37D";
+              issuer = "https://spirit.undefbloom.com";
+              display_name = "Spirit";
             };
           };
           environmentFiles = [ config.sops.templates.tranquil-pds.path ];
