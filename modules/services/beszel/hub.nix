@@ -28,7 +28,7 @@
           };
         };
 
-        my.proxy.${subdomain} = port;
+        my.proxy.${subdomain}.port = port;
       };
   };
 }
