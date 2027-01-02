@@ -45,7 +45,7 @@
           };
         };
 
-        sops.secrets = lib.genAttrs [ "headplane-cookie headplane-api-key" "headplane-oidc-secret" ] (_: {
+        sops.secrets = lib.genAttrs [ "headplane-cookie" "headplane-api-key" "headplane-oidc-secret" ] (_: {
           owner = config.services.headscale.user;
           group = config.services.headscale.group;
           restartUnits = [ "headplane.service" ];
