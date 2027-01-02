@@ -25,6 +25,7 @@
           environment = {
             APP_URL = "https://${subdomain}.${domain}";
             DISABLE_PASSWORD_AUTH = "true";
+            MFA_OTP = "superusers";
           };
         };
 
