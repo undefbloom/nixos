@@ -21,9 +21,11 @@
         # Add main user to "books" group as well
         users.users.${config.my.user.name}.extraGroups = [ "books" ];
 
-        sops.secrets.tome-secret-key.sopsFile = "${self}/secrets/greenhouse.yaml";
+        sops.secrets.tome-secret-key = { };
+        sops.secrets.tome-oidc-client-secret = { };
         sops.templates.tome.content = ''
           TOME_SECRET_KEY=${config.sops.placeholder.tome-secret-key}
+          TOME_OIDC_CLIENT_SECRET=${config.sops.placeholder.tome-oidc-client-secret}
         '';
 
         virtualisation.oci-containers = {
@@ -40,6 +42,12 @@
               PUID = "1000";
               PGID = "${toString config.users.groups.books.gid}";
               TOME_PUBLIC_URL = "https://${subdomain}.${domain}";
+
+              TOME_OIDC_ENABLED = "true";
+              TOME_OIDC_ISSUER = "https://spirit.undefbloom.com";
+              TOME_OIDC_CLIENT_ID = "a3a6cea9-7c91-4462-9fc1-ff21c0330364";
+              TOME_OIDC_ADMIN_GROUP = "admin";
+              TOME_OIDC_BUTTON_LABEL = "Sign in with Spirit";
             };
             environmentFiles = [ config.sops.templates.tome.path ];
           };
