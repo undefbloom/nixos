@@ -45,11 +45,11 @@
           };
         };
 
-        sops.secrets.headplane-cookie = {
+        sops.secrets = lib.genAttrs [ "headplane-cookie headplane-api-key" "headplane-oidc-secret" ] (_: {
           owner = config.services.headscale.user;
           group = config.services.headscale.group;
           restartUnits = [ "headplane.service" ];
-        };
+        });
 
         services.headplane = {
           enable = true;
@@ -63,9 +63,18 @@
               port = headplane-port;
               cookie_secret_path = config.sops.secrets.headplane-cookie.path;
             };
+
             headscale = {
               url = "http://127.0.0.1:${toString port}";
               config_path = config.services.headscale.configFile;
+              headscale.api_key_path = config.sops.secrets.headplane-api-key.path;
+            };
+
+            oidc = {
+              issuer = "https://spirit.undefbloom.com";
+              client_id = "73b17b18-6753-4fe1-a3c5-a1a70de3955f";
+              client_secret_path = config.sops.secrets.headplane-oidc-secret.path;
+              use_pkce = true;
             };
           };
         };
