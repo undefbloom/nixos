@@ -9,27 +9,36 @@
     { pkgs, ... }: { config, ... }: {
       imports = [ self.nixosModules.caddy ];
 
-      options.my = {
-        proxy = lib.mkOption {
-          default = { };
-          type = lib.types.attrsOf (
-            lib.types.submodule (
-              { name, ... }: {
-                options = {
-                  subdomain = lib.mkOption {
-                    type = lib.types.str;
-                    default = name;
-                  };
-                  port = lib.mkOption { type = lib.types.port; };
-                  public = lib.mkOption {
-                    type = lib.types.bool;
-                    default = true;
-                  };
+      options.my.proxy = lib.mkOption {
+        default = { };
+        type = lib.types.attrsOf (
+          lib.types.submodule (
+            { name, ... }: {
+              options = {
+                subdomain = lib.mkOption {
+                  type = lib.types.str;
+                  default = name;
                 };
-              }
-            )
-          );
-        };
+                port = lib.mkOption {
+                  type = lib.types.port;
+                  default = 0;
+                };
+                socket = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                };
+                root = lib.mkOption {
+                  type = lib.types.nullOr lib.types.str;
+                  default = null;
+                };
+                public = lib.mkOption {
+                  type = lib.types.bool;
+                  default = true;
+                };
+              };
+            }
+          )
+        );
       };
 
       config = {
@@ -49,7 +58,15 @@
               let
                 subdomain = svc.subdomain;
                 domain = config.my.domain;
-                upstream = "reverse_proxy 127.0.0.1:${toString svc.port}";
+                upstream =
+                  if svc.socket != null then
+                    ''
+                      root * ${lib.optionalString (svc.root != null) svc.root}
+                      php_fastcgi unix/${svc.socket}
+                      file_server
+                    ''
+                  else
+                    "reverse_proxy 127.0.0.1:${toString svc.port}";
               in
               {
                 "${subdomain}.internal.${domain}, ${subdomain}.local.${domain}".extraConfig = ''
