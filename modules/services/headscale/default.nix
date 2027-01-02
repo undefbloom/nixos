@@ -55,7 +55,7 @@
           enable = true;
 
           settings = {
-            integrations.agent.enable = true;
+            integration.agent.enabled = true;
 
             server = {
               host = "127.0.0.1";
@@ -71,7 +71,7 @@
             };
 
             oidc = {
-              enable = true;
+              enabled = true;
               issuer = "https://spirit.undefbloom.com";
               client_id = "73b17b18-6753-4fe1-a3c5-a1a70de3955f";
               client_secret_path = config.sops.secrets.headplane-oidc-secret.path;
