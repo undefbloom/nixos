@@ -52,6 +52,7 @@
             sso.oidc = {
               enabled = true;
               client_id = "3ccf588a-5fe4-4277-90a3-8f7730380c37D";
+              client_secret = "overridden-by-environment";
               issuer = "https://spirit.undefbloom.com";
               display_name = "Spirit";
             };
